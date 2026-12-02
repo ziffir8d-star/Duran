@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ем, взагалі-то… — пульт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@500;700&family=Pacifico&family=Noto+Sans+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: аніме-опенінг стрімера: манга-ієрогліфи, бабли, вибухи, наліпки під кутом
+IDEA: сцена як сторінка манги поверх стріму, у мові рейд/саб-алерту (кути-мітки, клацання, жорсткі тіні)
+PICTURE: бабл із твердженням, вибух на кнопці, кільця-лічильники Pointless, медальйони гравців
+COLOUR and TYPE: чорнило #0b0d10, папір #efe9dc, один акцент на раунд, червоний для тривоги; Dela Gothic One + JetBrains Mono + Pacifico
+LAYOUT: напівпрозорий фон, без прямокутних плашок і без градієнтів; пульт окремо
+*/
+:root{--ink:#0b0d10;--paper:#efe9dc;--red:#ff2340;--gold:#ffc400;--pink:#ff3d8f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+
+/* ================= СЦЕНА 1920×1080 ================= */
+html.stagemode,html.stagemode body{background:transparent;overflow:hidden}
+html.stagemode .stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.stage{--rgb:0,240,255;--c:rgb(var(--rgb));width:1920px;height:1080px;position:relative;overflow:hidden;background:transparent;color:var(--paper);font-family:'Dela Gothic One',sans-serif}
+.stage .mono{font-family:'JetBrains Mono',monospace;font-weight:700}
+.stage .abs{position:absolute}
+.deco{position:absolute;inset:0;pointer-events:none}
+.deco .pbg{fill:rgba(11,13,16,var(--bga,.55))}
+.deco .pedge{fill:none;stroke:var(--c);stroke-width:4}
+.deco .lines{fill:var(--paper);opacity:.14}
+.cm{position:absolute;width:44px;height:44px;border:0 solid var(--paper)}
+.cm.tl{top:-10px;left:-10px;border-top-width:4px;border-left-width:4px}.cm.tr{top:-10px;right:-10px;border-top-width:4px;border-right-width:4px}
+.cm.br{bottom:-10px;right:-10px;border-bottom-width:4px;border-right-width:4px}.cm.bl{bottom:-10px;left:-10px;border-bottom-width:4px;border-left-width:4px}
+.zone{position:absolute}
+.zone.ph{outline:3px dashed rgba(239,233,220,.6);outline-offset:-3px;display:grid;place-items:center;font:700 26px 'JetBrains Mono',monospace;letter-spacing:.2em;color:rgba(239,233,220,.8)}
+.slot .cm{border-color:var(--paper)}
+.slot.hot .cm{border-color:var(--red);animation:nervous .07s steps(2) infinite}
+.slot .medal{position:absolute;right:-8px;bottom:-44px;width:104px;height:104px;font-size:44px;z-index:2}
+.slot .star{left:auto;right:76px;bottom:20px;top:auto;width:56px;height:56px;font-size:18px}
+.slot .rib{position:absolute;left:-14px;bottom:-30px;font-size:24px;padding:9px 34px 9px 30px;z-index:1}
+.slot.hot .medal{background:var(--red);color:var(--paper);box-shadow:8px 8px 0 var(--paper);animation:nervous .07s steps(2) infinite}
+.slot .sfx{right:-20px;top:-70px}
+.slot .rg{position:absolute;right:4px;top:-56px;width:170px;gap:0}
+.slot .rg svg{width:164px;height:164px}
+.slot .rg .num{left:3px;width:164px;height:164px;font-size:50px}
+.slot .rg .star{right:-6px;top:-14px;bottom:auto;width:64px;height:64px;font-size:20px}
+.slot .ansl{position:absolute;left:-14px;top:-26px;padding:6px 26px 6px 22px;background:var(--paper);color:var(--ink);font:700 22px 'JetBrains Mono',monospace;clip-path:polygon(0 0,100% 8%,96% 100%,3% 92%);max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo{font-size:36px;color:var(--paper);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--c);transform:rotate(-2deg)}
+.meta{font-size:15px;letter-spacing:.28em;color:var(--c);text-transform:uppercase;margin-top:-10px}
+.bgk{position:absolute;font-size:460px;line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:3px rgba(var(--rgb),.2)}
+.vk{position:absolute;writing-mode:vertical-rl;font-size:70px;line-height:1;letter-spacing:.06em;color:var(--paper);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--c)}
+.pn{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+.pn>*{flex:none}
+.pn .mid{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;width:100%}
+.pn .mid>*{flex:none}
+.tl1{font-size:18px;letter-spacing:.26em;color:var(--c);text-transform:uppercase}
+.tl1 b{color:var(--paper)}
+.bub{position:relative;max-width:100%;padding:44px 70px 50px;background:var(--paper);color:var(--ink);border:5px solid var(--ink);border-radius:50% 46% 52% 48% / 52% 50% 50% 48%;box-shadow:10px 10px 0 var(--c);font-size:31px;line-height:1.25;text-wrap:balance}
+.bub::before,.bub::after{content:"";position:absolute;left:-52px;top:38%;width:62px;height:50px;clip-path:polygon(100% 0,100% 100%,0 20%)}
+.bub::before{background:var(--ink)}.bub::after{background:var(--paper);left:-36px;top:calc(38% + 8px);width:46px;height:34px}
+.bub mark{background:none;color:var(--red);text-decoration:line-through 6px var(--ink)}
+.bub.lst{padding:56px 80px 60px;font-size:24px}
+.stk{display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:14px 34px 16px;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:60px 46px 64px 40px;box-shadow:8px 8px 0 var(--c);transform:rotate(-2deg);font-size:27px;line-height:1.2;max-width:100%}
+.stk small{font:700 14px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#5a5f6b}
+.cute{display:inline-flex;flex-direction:column;align-items:center;padding:12px 44px 14px;background:#fff;border:4px solid var(--ink);border-radius:999px;box-shadow:9px 9px 0 #ff5fa2;transform:rotate(-3deg);color:var(--pink);max-width:100%}
+.cute .n{font-family:Pacifico,cursive;font-size:44px;line-height:1.3}.cute .k{font:700 18px 'Noto Sans JP',sans-serif;color:#ff8cc0}
+.boom{position:relative;width:560px;height:210px;display:flex;align-items:center;justify-content:center}
+.boom svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.boom polygon{fill:var(--red);stroke:var(--ink);stroke-width:7;stroke-linejoin:round}
+.boom.gold polygon{fill:var(--gold)}
+.boom .t{position:relative;transform:rotate(-4deg);display:flex;flex-direction:column;align-items:center}
+.boom .t b{font-size:46px;font-weight:400;color:var(--paper);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+.boom .t span{font-size:22px;color:var(--ink)}
+.boom.big{width:900px;height:330px}.boom.big .t b{font-size:90px}
+.sfx{position:absolute;font-size:80px;color:var(--paper);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;transform:rotate(var(--r))}
+.votes{display:flex;gap:30px;align-items:center}
+.vc{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:var(--paper);color:var(--ink);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--c);font-size:34px;line-height:1}
+.vc small{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.08em;margin-top:5px}
+.vc.b{box-shadow:6px 6px 0 var(--red)}
+.vs{font-size:30px;color:var(--paper);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.chint{font-size:17px;letter-spacing:.14em;color:var(--paper);text-transform:uppercase;line-height:2}
+.chint i{font-style:normal;color:var(--c)}
+.key{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--paper);color:var(--ink);margin:0 6px 0 12px;letter-spacing:0;font-size:19px}
+.cnt{font-size:20px;letter-spacing:.2em;color:var(--c);text-transform:uppercase}
+.medal{position:relative;width:140px;height:140px;border-radius:50%;background:var(--paper);color:var(--ink);border:5px solid var(--ink);box-shadow:8px 8px 0 var(--c);display:grid;place-items:center;font-size:58px}
+.rib{padding:12px 40px 12px 44px;background:var(--ink);color:var(--paper);font-size:28px;clip-path:polygon(0 8%,100% 0,94% 100%,4% 92%);white-space:nowrap}
+.star{position:absolute;z-index:3;width:70px;height:70px;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:22px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+@keyframes nervous{0%{transform:translate(-4px,2px)}100%{transform:translate(4px,-2px)}}
+.timer{font-size:190px;line-height:1;color:var(--paper);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;text-shadow:10px 10px 0 var(--c);font-variant-numeric:tabular-nums}
+.rg{display:flex;flex-direction:column;align-items:center;position:relative}
+.rg .trk{fill:var(--paper);stroke:var(--ink);stroke-width:34}
+.rg .bd{fill:none;stroke:var(--ink);stroke-width:5}
+.rg .mt{fill:none;stroke:var(--c);stroke-width:24;stroke-linecap:round}
+.rg .mt.w{stroke:var(--red)}
+.rg .num{position:absolute;top:0;display:grid;place-items:center;color:var(--ink)}
+.top{display:grid;grid-template-columns:1fr;row-gap:4px;text-align:left;min-width:330px}
+.top div{display:flex;justify-content:space-between;gap:20px}.top b{color:var(--red);font-weight:400}
+.pod{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.prow{display:flex;align-items:center;position:relative}
+.prow .medal{width:120px;height:120px;font-size:52px;z-index:1}
+.prow .rib{margin-left:-20px}
+.prow.win .medal{width:150px;height:150px;font-size:66px;box-shadow:10px 10px 0 var(--gold)}
+.prow.win::after{content:"伝説";position:absolute;left:96px;top:-34px;font-size:44px;color:var(--gold);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;transform:rotate(12deg);z-index:2}
+.ttl{position:absolute;left:0;right:0;top:300px;display:flex;flex-direction:column;align-items:center;gap:30px}
+.in{animation:snapIn .2s steps(4) both}.slam{animation:slam .22s cubic-bezier(.2,1.5,.4,1) both}.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes snapIn{0%{opacity:0;transform:scale(1.12)}50%{opacity:1}75%{opacity:.25}100%{opacity:1;transform:none}}
+@keyframes slam{0%{opacity:0;transform:scale(1.8)}100%{opacity:1;transform:scale(1)}}
+@keyframes pop{0%{opacity:0;transform:scale(.4) rotate(var(--r,0deg))}60%{opacity:1;transform:scale(1.12) rotate(var(--r,0deg))}100%{opacity:1;transform:scale(1) rotate(var(--r,0deg))}}
+.still .in,.still .slam,.still .pop{animation:none}
+@media(prefers-reduced-motion:reduce){.in,.slam,.pop,.slot.hot .medal,.slot.hot .cm{animation:none}}
+
+/* ================= ПУЛЬТ ================= */
+body.ctl{background:var(--ink);color:var(--paper);font:15px/1.45 'JetBrains Mono',monospace}
+.ctl button{font:700 13px 'JetBrains Mono',monospace;border:2px solid var(--paper);border-radius:999px;padding:7px 14px;min-height:38px;cursor:pointer;background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 #3a3f4b}
+.ctl button:hover{background:#1b1f27}.ctl button:active{transform:translate(2px,2px);box-shadow:none}
+.ctl button:disabled{opacity:.3;cursor:default}
+.ctl button.go{background:#00f0ff;color:var(--ink);border-color:#00f0ff}.ctl button.bad{background:var(--red);border-color:var(--red)}.ctl button.au{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.ctl button.on{background:var(--paper);color:var(--ink)}
+.ctl input,.ctl select,.ctl textarea{font:14px 'JetBrains Mono',monospace;background:#14171d;color:var(--paper);border:2px solid #3a3f4b;border-radius:18px;padding:7px 12px;min-height:38px;width:100%}
+.ctl textarea{font-size:12px;min-height:260px}
+.ctl :focus-visible{outline:2px solid #00f0ff;outline-offset:1px}
+#ctl{display:grid;grid-template-columns:450px minmax(0,1fr);height:100vh}
+@media(max-width:1000px){#ctl{grid-template-columns:1fr;height:auto}}
+#side{border-right:2px solid #3a3f4b;overflow:auto;padding:16px 18px 40px;display:flex;flex-direction:column;gap:12px}
+#side h1{font:400 22px 'Dela Gothic One',sans-serif;margin:0;color:var(--paper);-webkit-text-stroke:0}
+#side h1 span{color:#00f0ff}
+.box{border:2px solid #3a3f4b;border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.box>b{font-size:12px;color:#00f0ff;letter-spacing:.08em}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 auto}.row>button{flex:0 0 auto}.row>input{width:auto;flex:1 1 120px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tabs button{padding:6px 4px;font-size:12px}
+.st{font-size:12px;color:#9aa0ad}.st b{color:#39ff8c}.st.off b{color:var(--red)}
+.card{background:#14171d;border-radius:16px;padding:10px 12px;font-size:13px}.card small{color:#9aa0ad;display:block;margin-top:4px}
+.card mark{background:var(--red);color:var(--paper)}
+.pl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pl3 .p{background:#14171d;border-radius:18px;padding:8px;text-align:center;font-size:12px}
+.pl3 .p b{display:block;font:400 24px 'Dela Gothic One'}.pl3 .p i{color:var(--gold);font-style:normal}
+.list{max-height:220px;overflow:auto;border:2px solid #3a3f4b;border-radius:16px}
+.it{display:grid;grid-template-columns:20px minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:4px 10px;border-bottom:1px solid #2a2e37;font-size:12px}
+.it input{min-height:0;width:auto}.ok{color:#39ff8c}.no{color:var(--red)}
+.hint{font-size:11px;color:#9aa0ad;margin:0}
+kbd{background:#2a2e37;border-radius:6px;padding:0 5px;font-size:11px}
+#prevWrap{padding:16px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+#prev{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:22px;border:2px solid #3a3f4b;background:#4a5560}
+#prev>.stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.ctl input[type=range]{padding:0;border:0;background:none;min-height:24px}
+
+/* ================= ПУЛЬТ ГРАВЦЯ ================= */
+body.plmode{background:var(--ink);color:var(--paper);font:15px/1.45 'JetBrains Mono',monospace;margin:0}
+#pg{max-width:520px;margin:0 auto;padding:16px 18px 40px;display:flex;flex-direction:column;gap:16px}
+#pg header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#pg .pt{font:400 18px 'Dela Gothic One',sans-serif}
+#pg .pst{font-size:12px;color:var(--red)}#pg .pst.on{color:#39ff8c}
+#pg h1{font:400 34px/1.1 'Dela Gothic One',sans-serif;margin:0;text-shadow:3px 3px 0 #00f0ff;overflow-wrap:anywhere}
+#pg .psc{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#00f0ff}
+#pg .buzz{align-self:center;width:min(78vw,340px);aspect-ratio:1;border-radius:50%;background:var(--red);border:6px solid var(--paper);box-shadow:8px 8px 0 var(--paper);color:#fff;font:400 32px/1.1 'Dela Gothic One',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .08s}
+#pg .buzz span{-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+#pg .buzz:disabled{background:#2a2e37;color:#6b7080;box-shadow:8px 8px 0 #2a2e37;border-color:#3a3f4b;cursor:default}
+#pg .buzz.hit{transform:scale(.93)}
+#pg .pbz{text-align:center;color:var(--gold);min-height:22px}
+#pg .pq{background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:40px 30px 44px 28px;box-shadow:6px 6px 0 #00f0ff;padding:18px 22px;font:400 20px/1.3 'Dela Gothic One',sans-serif}
+#pg .pq b{display:block;margin-top:10px;color:var(--red);font-weight:400}
+#pg .pf{display:flex;gap:8px}
+#pg .pf input{flex:1;min-width:0;font:20px 'JetBrains Mono',monospace;background:#14171d;color:var(--paper);border:2px solid #3a3f4b;border-radius:999px;padding:12px 18px}
+#pg .pf button{font:700 15px 'JetBrains Mono',monospace;border:0;border-radius:999px;padding:0 20px;background:#00f0ff;color:var(--ink);min-height:48px}
+#pg .psent{color:var(--gold);min-height:20px}
+#pg .psco{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#pg .psco li{display:flex;justify-content:space-between;padding:8px 14px;border-radius:999px;background:#14171d}
+#pg .psco li.me{outline:2px solid #00f0ff}#pg .psco b{font:400 18px 'Dela Gothic One'}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://unpkg.com/mqtt@5.16.1/dist/mqtt.min.js"></script>
+<script>
+{
+/* =================== КОНТЕНТ ЗА ЗАМОВЧУВАННЯМ =================== */
+const EPISODES={"probnyi2": {"title": "Ем, взагалі-то…", "episode": "Пробний 2", "theme": "Скільки-скільки?!", "players": ["Гравець 1", "Гравець 2", "Гравець 3"], "layout": {"host": [40, 40, 1180, 664], "cams": [[40, 752, 380, 214], [450, 752, 380, 214], [860, 752, 380, 214]], "panel": [1290, 40, 590, 1000], "cut": 70}, "secretRule": "+1 таємний бал щоразу, коли гравець каже «десь», «приблизно» або «плюс-мінус»", "ua": [], "closest": [{"q": "Скільки покемонів було в першому поколінні?", "answer": 151, "unit": "покемон", "note": "Від Бульбазавра до Мью", "dur": 45}, {"q": "Скільки серій у серіалі «Друзі»?", "answer": 236, "unit": "серій", "note": "10 сезонів, 1994–2004", "dur": 45}, {"q": "Скільки хвилин триває «Титанік» Джеймса Кемерона?", "answer": 194, "unit": "хвилини", "note": "3 години 14 хвилин", "dur": 45}, {"q": "Скільки рівнів в оригінальній Super Mario Bros.?", "answer": 32, "unit": "рівні", "note": "8 світів по 4 рівні", "dur": 45}, {"q": "Скільки бійців у Super Smash Bros. Ultimate разом з DLC?", "answer": 89, "unit": "бійців", "note": "Слоган гри — «Everyone is here!»", "dur": 45}, {"q": "Скільки мільйонів копій продав Minecraft?", "answer": 425, "unit": "млн копій", "note": "Станом на вересень 2026 року, найпродаваніша гра в історії", "dur": 45}, {"q": "Скільки людей одночасно дивилися La Velada del Año 5 на каналі Ibai?", "answer": 9334179, "unit": "глядачів", "note": "Рекорд для одного каналу, липень 2025 року", "dur": 60}, {"q": "Скільки років черепасі Джонатан — найстаршій відомій тварині на суші?", "answer": 194, "unit": "роки", "note": "Вилупилася приблизно в 1832 році, живе на острові Святої Єлени", "dur": 45}, {"q": "Скільки тонн води в звичайній купчастій хмарі розміром 1×1×1 км?", "answer": 500, "unit": "тонн", "note": "Як приблизно сто слонів", "dur": 45}, {"q": "Яка висота Бурдж-Халіфи в метрах?", "answer": 828, "unit": "метрів", "note": "Найвища будівля у світі", "dur": 45}, {"q": "Скільки серій у «Наруто» разом із «Наруто: Ураганні хроніки»?", "answer": 720, "unit": "серій", "note": "220 + 500", "dur": 45}], "pointless": [{"cat": "Пробна: будь-яка гра, де є зомбі", "dur": 30, "valid": []}, {"cat": "Персонажі «Шрека»", "dur": 100, "valid": [["Шрек", "Shrek"], ["Осел", "Віслюк", "Donkey"], ["Фіона", "Fiona"], ["Лорд Фаркуад", "Фаркуад", "Farquaad"], ["Кіт у чоботях", "Кіт", "Puss in Boots"], ["Дракониця", "Дракон", "Dragon"], ["Пряник", "Пряничок", "Gingy"], ["Піноккіо", "Pinocchio"], ["Прекрасний принц", "Принц Чарівний", "Prince Charming"], ["Хрещена фея", "Фея", "Fairy Godmother"], ["Три поросятка", "Поросята"], ["Сірий вовк", "Вовк", "Big Bad Wolf"], ["Три сліпі миші", "Сліпі миші"], ["Чарівне дзеркало", "Дзеркало"], ["Румпельштільцхен", "Rumpelstiltskin"], ["Король Гарольд", "Гарольд"], ["Королева Ліліан", "Ліліан"], ["Артур", "Арті", "Artie"], ["Мерлін", "Merlin"], ["Доріс", "Doris"], ["Віслюкодракончики", "Дракончики", "Dronkeys"]]}, {"cat": "Покемони вогняного типу першого покоління", "dur": 100, "valid": [["Charmander", "Чармандер"], ["Charmeleon", "Чармілеон"], ["Charizard", "Чарізард"], ["Vulpix", "Вульпікс"], ["Ninetales", "Найнтейлз"], ["Growlithe", "Гроуліт"], ["Arcanine", "Арканайн"], ["Ponyta", "Поніта"], ["Rapidash", "Рапідеш"], ["Magmar", "Магмар"], ["Flareon", "Флареон"], ["Moltres", "Молтрес"]]}, {"cat": "Персонажі серіалу «Друзі»", "dur": 100, "valid": [["Рос", "Росс", "Ross"], ["Рейчел", "Rachel"], ["Моніка", "Monica"], ["Чендлер", "Chandler"], ["Джої", "Joey"], ["Фібі", "Phoebe"], ["Гантер", "Gunther"], ["Дженіс", "Janice"], ["Урсула", "Ursula"], ["Майк", "Mike"], ["Емілі", "Emily"], ["Керол", "Carol"], ["Сьюзан", "Susan"], ["Бен", "Ben"], ["Емма", "Emma"], ["Річард", "Richard"], ["Джек Геллер", "Jack Geller"], ["Джуді Геллер", "Judy Geller"], ["Містер Геклз", "Геклз", "Heckles"], ["Потворний голий сусід", "Ugly Naked Guy"], ["Тег", "Tag"], ["Паоло", "Paolo"], ["Френк", "Frank"], ["Чарлі", "Charlie"], ["Джулі", "Julie"], ["Кеті", "Kathy"], ["Дейвід", "Девід", "David"]]}], "liar": [{"player": 0, "text": "У восьминога три серця."}, {"player": 1, "text": "З погляду ботаніки банан — це ягода, а полуниця — ні."}, {"player": 2, "text": "Оксфордський університет старший за державу ацтеків."}, {"player": 0, "text": "Клеопатра жила ближче в часі до висадки людини на Місяць, ніж до побудови піраміди Хеопса."}, {"player": 1, "text": "Послід вомбата має форму кубиків."}, {"player": 2, "text": "Національна тварина Шотландії — єдиноріг."}]}, "probnyi": {"title": "Ем, взагалі-то…", "episode": "Пробний випуск", "theme": "Дивно, але факт", "players": ["Гравець 1", "Гравець 2", "Гравець 3"], "layout": {"host": [40, 40, 1180, 664], "cams": [[40, 752, 380, 214], [450, 752, 380, 214], [860, 752, 380, 214]], "panel": [1290, 40, 590, 1000], "cut": 70}, "secretRule": "+1 таємний бал щоразу, коли гравець каже «я так і знав(-ла)» або «я ж казав(-ла)»", "ua": [{"text": "Nintendo заснували ще в 1889 році, і спершу компанія робила гральні карти ханафуда.", "error": null, "fix": "Усе правда: у 1889-му Фусадзіро Ямаучі почав робити карти ханафуда в Кіото"}, {"text": "Через непристойне значення слова в японській мові Puck Man перейменували на Pac-Man.", "error": "Через непристойне значення слова в японській мові", "fix": "Назву змінили для США, бо вандали могли переробити P у «Puck» на F"}, {"text": "Маріо назвали на честь орендодавця складу Nintendo of America, якого звали Маріо Сегале.", "error": null, "fix": "Усе правда"}, {"text": "Кірбі отримав ім'я на честь адвоката Nintendo, який виграв суд у Disney через Donkey Kong.", "error": "у Disney", "fix": "Позов подала Universal Studios, а адвоката звали Джон Кірбі"}, {"text": "Італійкою на ім'я Лора Круз спершу мала бути Лара Крофт.", "error": "Італійкою", "fix": "Лора Круз мала бути південноамериканкою"}, {"text": "Першою відеогрою в космосі став «Тетріс» на Game Boy: у 1993 році його взяв на станцію «Мир» космонавт Олександр Серебров.", "error": null, "fix": "Усе правда"}, {"text": "Лише за 16 годин чат пройшов Pokémon Red у Twitch Plays Pokémon.", "error": "Лише за 16 годин", "fix": "Це забрало понад 16 днів"}, {"text": "Twitch Plays Pokémon отримала нагороду на The Game Awards.", "error": null, "fix": "Усе правда: «Найкраще фанатське творіння» 2014 року"}, {"text": "У 2014 році Twitch купив Google майже за мільярд доларів.", "error": "Google", "fix": "Twitch купив Amazon приблизно за 970 млн доларів"}, {"text": "Першим стрімером, який зібрав мільйон підписок на Twitch, став Ninja у 2018 році.", "error": "Ninja у 2018 році", "fix": "Це Kai Cenat у вересні 2025-го"}, {"text": "Вілл Сміт відмовився від ролі Нео в «Матриці», щоб знятися в «Дикому, дикому Заході».", "error": null, "fix": "Усе правда, і Сміт досі про це шкодує"}, {"text": "Twitch виріс із Justin.tv, де Джастін Кан цілодобово стрімив, як грає в World of Warcraft.", "error": "як грає в World of Warcraft", "fix": "Він стрімив власне життя"}, {"text": "Під час розробки Кірбі звали Попопо.", "error": null, "fix": "Усе правда"}, {"text": "Назва Pac-Man походить від японського звуку «паку-паку», яким описують, як щось жадібно їдять.", "error": null, "fix": "Усе правда"}], "pointless": [{"cat": "Пробна: будь-яка гра від Nintendo", "dur": 30, "valid": []}, {"cat": "Фільми й ігри, де грав або озвучував Кіану Рівз", "dur": 100, "valid": [["The Matrix", "Матриця"], ["John Wick", "Джон Вік"], ["Speed", "Швидкість"], ["Point Break", "На гребені хвилі"], ["Constantine", "Костянтин", "Константін"], ["Bill & Ted", "Bill and Ted", "Білл і Тед"], ["The Devil's Advocate", "Адвокат диявола"], ["The Lake House", "Будинок біля озера"], ["Johnny Mnemonic", "Джонні Мнемонік"], ["Bram Stoker's Dracula", "Дракула"], ["Toy Story 4", "Історія іграшок 4"], ["Cyberpunk 2077", "Кіберпанк", "Cyberpunk"], ["Sonic the Hedgehog 3", "Сонік 3", "Sonic 3"], ["My Own Private Idaho", "Мій власний штат Айдахо"]]}, {"cat": "Стартові покемони (будь-якого покоління)", "dur": 100, "valid": [["Bulbasaur", "Бульбазавр"], ["Charmander", "Чармандер"], ["Squirtle", "Сквіртл"], ["Pikachu", "Пікачу"], ["Eevee", "Іві"], ["Chikorita", "Чікоріта"], ["Cyndaquil", "Синдаквіл"], ["Totodile", "Тотодайл"], ["Treecko", "Тріко"], ["Torchic", "Торчик"], ["Mudkip", "Мадкіп"], ["Turtwig", "Тертвіг"], ["Chimchar", "Чимчар"], ["Piplup", "Піплап"], ["Snivy", "Снайві"], ["Tepig", "Тепіг"], ["Oshawott", "Ошавот"], ["Chespin", "Чеспін"], ["Fennekin", "Феннекін"], ["Froakie", "Фроакі"], ["Rowlet", "Роулет"], ["Litten", "Літтен"], ["Popplio", "Попліо"], ["Grookey", "Грукі"], ["Scorbunny", "Скорбані"], ["Sobble", "Собл"], ["Sprigatito", "Спрігатіто"], ["Fuecoco", "Фуекоко"], ["Quaxly", "Квакслі"]]}, {"cat": "Стандартні емоути Twitch", "dur": 100, "valid": [["Kappa", "Каппа"], ["PogChamp", "Пог", "Pog"], ["LUL"], ["Kreygasm"], ["ResidentSleeper"], ["BibleThump"], ["4Head"], ["SeemsGood"], ["NotLikeThis"], ["DansGame"], ["WutFace"], ["CoolStoryBob"], ["HeyGuys"], ["PJSalt"], ["Jebaited"], ["FailFish"], ["SwiftRage"], ["BabyRage"], ["VoHiYo"], ["Keepo"], ["KomodoHype"], ["CoolCat"], ["TwitchUnity"]]}], "liar": [{"player": 0, "text": "Вілл Сміт спершу відмовився і від «Людей у чорному», бо щойно знявся в іншому фільмі про прибульців."}, {"player": 1, "text": "Amazon купив Twitch приблизно за 970 мільйонів доларів."}, {"player": 2, "text": "Космонавт Олександр Серебров провів із Game Boy і «Тетрісом» на орбіті 196 днів."}, {"player": 0, "text": "Прізвище для Лари Крофт вибрали з телефонного довідника."}, {"player": 1, "text": "Twitch Plays Pokémon потрапила до Книги рекордів Гіннеса як одиночна онлайн-гра з найбільшою кількістю учасників."}, {"player": 2, "text": "Kai Cenat за місячний сабатон Mafiathon 3 першим на Twitch перевищив мільйон активних підписок."}], "closest": [{"q": "У якому році заснували Nintendo?", "answer": 1889, "unit": "рік", "note": "Фусадзіро Ямаучі почав робити карти ханафуда в Кіото", "dur": 45}, {"q": "Скільки днів чат Twitch проходив Pokémon Red у Twitch Plays Pokémon?", "answer": 16, "unit": "днів", "note": "16 днів 7 годин 45 хвилин безперервної гри", "dur": 45}, {"q": "Скільки людей узяли участь у Twitch Plays Pokémon?", "answer": 1165140, "unit": "учасників", "note": "Рекорд Гіннеса для одиночної онлайн-гри", "dur": 60}, {"q": "За скільки мільйонів доларів Amazon купив Twitch?", "answer": 970, "unit": "млн доларів", "note": "Серпень 2014 року", "dur": 45}, {"q": "Скільки активних підписок було в Kai Cenat на піку Mafiathon 3?", "answer": 1095265, "unit": "підписок", "note": "30 вересня 2025 року, рекорд Гіннеса", "dur": 60}, {"q": "Скільки днів Kai Cenat знадобилося, щоб першим на Twitch дійти до мільйона підписок?", "answer": 27, "unit": "днів", "note": "Сабатон стартував 1 вересня 2025-го", "dur": 45}, {"q": "Скільки днів Game Boy із «Тетрісом» провів у космосі?", "answer": 196, "unit": "днів", "note": "Станція «Мир», 1993 рік", "dur": 45}, {"q": "За скільки доларів продали на аукціоні той самий космічний Game Boy?", "answer": 1220, "unit": "доларів", "note": "Аукціон Bonhams, 2011 рік", "dur": 45}, {"q": "Яку максимальну кількість балів можна набрати в Pac-Man?", "answer": 3333360, "unit": "балів", "note": "Ідеальна гра без жодної втрати", "dur": 60}, {"q": "Скільки мільйонів доларів зібрала перша «Матриця» у світовому прокаті?", "answer": 463.5, "unit": "млн доларів", "note": "При бюджеті близько 63 млн", "dur": 45}, {"q": "Скільки років було Масахіро Сакураї, коли він вигадав Кірбі?", "answer": 19, "unit": "років", "note": "Кірбі спершу був тимчасовою заглушкою", "dur": 45}, {"q": "У якому році в Японії вийшла аркада Puck Man (майбутній Pac-Man)?", "answer": 1980, "unit": "рік", "note": "У США її перейменували на Pac-Man", "dur": 45}]}, "gaming": {"title": "Ем, взагалі-то…", "episode": "Випуск 1", "theme": "Геймінг 2020-х", "players": ["Гравець 1", "Гравець 2", "Гравець 3"], "layout": {"host": [40, 40, 1180, 664], "cams": [[40, 752, 380, 214], [450, 752, 380, 214], [860, 752, 380, 214]], "panel": [1290, 40, 590, 1000], "cut": 70}, "secretRule": "+1 таємний бал щоразу, коли гравець уживає геймерський сленг: імба, нерф, лут, катка, скіл, рофл…", "ua": [{"text": "Міфологію світу Elden Ring для FromSoftware написав Ніл Гейман, а режисером гри був Хідетака Міядзакі.", "error": "Ніл Гейман", "fix": "Міфологію написав Джордж Р. Р. Мартін"}, {"text": "Польська студія Larian тримала Baldur's Gate 3 у ранньому доступі майже три роки, з жовтня 2020-го до серпня 2023-го.", "error": "Польська", "fix": "Larian — бельгійська студія з Гента"}, {"text": "Того ж 2020 року, коли Innersloth випустила Among Us, гра стала однією з найпопулярніших на Twitch.", "error": "Того ж 2020 року, коли Innersloth випустила Among Us", "fix": "Among Us вийшла 2018 року, а вибухнула лише у 2020-му"}, {"text": "Hades стала першою відеогрою в історії, яка отримала премію «Г'юґо».", "error": null, "fix": "Усе правда: у 2021 році Hades отримала разову нагороду «Г'юґо» за найкращу відеогру"}, {"text": "Через порушення авторських прав на дизайн покемонів Nintendo у вересні 2024 року подала до суду на творців Palworld.", "error": "Через порушення авторських прав на дизайн покемонів", "fix": "Позов був про порушення патентів, а не авторських прав"}, {"text": "Ubisoft купила студію Mediatonic у 2021 році, а згодом Fall Guys стала безкоштовною.", "error": "Ubisoft", "fix": "Mediatonic купила Epic Games"}, {"text": "Кіану Рівз у Cyberpunk 2077 зіграв Джекі Веллса, найкращого друга головного героя.", "error": "Джекі Веллса, найкращого друга головного героя", "fix": "Він зіграв Джонні Сільвергенда"}, {"text": "Hollow Knight: Silksong анонсували ще 2017 року, а вийшла вона аж у вересні 2025-го.", "error": "2017 року", "fix": "Silksong анонсували в лютому 2019 року"}, {"text": "Творець Balatro, який робив гру сам, зізнався, що в покер узагалі не грає.", "error": null, "fix": "Усе правда: LocalThunk розповідав, що Balatro натхненна картярською грою Big Two, а не покером"}, {"text": "Перші покупці отримали Steam Deck у грудні 2021 року, як Valve і обіцяла.", "error": "у грудні 2021 року, як Valve і обіцяла", "fix": "Valve перенесла старт продажів, і перші Steam Deck надіслали в лютому 2022-го"}, {"text": "Головну нагороду The Game Awards 2024 отримала Black Myth: Wukong.", "error": "Black Myth: Wukong", "fix": "«Грою року» 2024 стала Astro Bot"}, {"text": "Південнокорейська студія miHoYo випустила Genshin Impact у 2020 році.", "error": "Південнокорейська", "fix": "miHoYo — китайська студія з Шанхаю"}, {"text": "Clair Obscur: Expedition 33 від французької студії Sandfall Interactive стала «Грою року» на The Game Awards 2025.", "error": null, "fix": "Усе правда"}], "pointless": [{"cat": "Пробна: будь-яка гра 2020-х", "dur": 30, "valid": []}, {"cat": "«Гра року» на The Game Awards (2014–2025)", "dur": 100, "valid": [["Dragon Age: Inquisition", "Dragon Age Inquisition", "Драгон Ейдж", "Dragon Age"], ["The Witcher 3", "Witcher 3", "Відьмак 3", "Відьмак", "Witcher"], ["Overwatch", "Овервотч"], ["Zelda: Breath of the Wild", "Breath of the Wild", "Зельда", "Zelda", "BOTW"], ["God of War", "Год оф вар", "GoW"], ["Sekiro", "Секіро"], ["The Last of Us Part II", "The Last of Us 2", "Last of Us", "TLOU2", "Одні з нас 2"], ["It Takes Two", "Іт Тейкс Ту"], ["Elden Ring", "Елден Рінг", "Елден ринг"], ["Baldur's Gate 3", "Baldurs Gate 3", "BG3", "Балдурс Гейт 3", "Балдур"], ["Astro Bot", "Астро Бот", "Astrobot"], ["Clair Obscur: Expedition 33", "Clair Obscur", "Expedition 33", "Експедиція 33", "Клер Обскур"]]}, {"cat": "Компаньйони в Baldur's Gate 3", "dur": 100, "valid": [["Shadowheart", "Шедоугарт", "Шедоухарт", "Тіньосерда", "Тінесерда"], ["Astarion", "Астаріон"], ["Gale", "Гейл"], ["Lae'zel", "Laezel", "Лаезель", "Лейзел"], ["Wyll", "Віл", "Вілл"], ["Karlach", "Карлах"], ["Halsin", "Халсін", "Гальсін"], ["Minthara", "Мінтара"], ["Jaheira", "Джахейра", "Джагейра"], ["Minsc", "Мінск"]]}, {"cat": "Ігри FromSoftware", "dur": 100, "valid": [["Elden Ring", "Елден Рінг"], ["Elden Ring Nightreign", "Nightreign", "Найтрейн"], ["Dark Souls", "Дарк Соулс", "DS1"], ["Dark Souls 2", "Dark Souls II", "DS2"], ["Dark Souls 3", "Dark Souls III", "DS3"], ["Demon's Souls", "Demons Souls", "Демонс Соулс"], ["Bloodborne", "Бладборн"], ["Sekiro", "Секіро"], ["Armored Core", "Armored Core 6", "Armored Core VI"], ["Déraciné", "Deracine"], ["King's Field", "Kings Field"], ["Otogi"], ["Shadow Tower"], ["Echo Night"], ["Metal Wolf Chaos"], ["Chromehounds"], ["Ninja Blade"], ["Lost Kingdoms"], ["Enchanted Arms"], ["Evergrace"]]}], "liar": [{"player": 0, "text": "Animal Crossing: New Horizons вийшла 20 березня 2020 року, на самому початку пандемії."}, {"player": 1, "text": "Vampire Survivors створив італійський розробник Лука Ґаланте."}, {"player": 2, "text": "Valve випустила Half-Life: Alyx у березні 2020 року."}, {"player": 0, "text": "It Takes Two неможливо пройти самому, тільки вдвох."}, {"player": 1, "text": "Студія Sandfall Interactive, яка зробила Clair Obscur: Expedition 33, базується в Монпельє."}, {"player": 2, "text": "S.T.A.L.K.E.R. 2: Серце Чорнобиля вийшла 20 листопада 2024 року."}], "closest": [{"q": "Скільки місяців Baldur's Gate 3 провела в ранньому доступі?", "answer": 34, "unit": "місяці", "note": "З жовтня 2020-го до серпня 2023-го", "dur": 45}, {"q": "Скільки років минуло від анонсу Hollow Knight: Silksong до виходу?", "answer": 6.5, "unit": "року", "note": "Анонс у лютому 2019-го, вихід у вересні 2025-го", "dur": 45}, {"q": "Скільки активних підписок було в Kai Cenat на піку Mafiathon 3?", "answer": 1095265, "unit": "підписок", "note": "30 вересня 2025 року, рекорд Гіннеса", "dur": 60}, {"q": "Скільки днів Kai Cenat знадобилося, щоб першим на Twitch дійти до мільйона підписок?", "answer": 27, "unit": "днів", "note": "Сабатон стартував 1 вересня 2025-го", "dur": 45}, {"q": "Скільки підписок Kai Cenat зібрав у Mafiathon 2 у листопаді 2024-го?", "answer": 728535, "unit": "підписок", "note": "Тодішній рекорд Twitch", "dur": 60}]}, "vafelka": {"title": "Ем, взагалі-то…", "episode": "Пілот", "theme": "Хто така Вафелька?", "guest": "Вафелька", "players": ["Гравець 1", "Гравець 2", "Гравець 3"], "layout": {"host": [40, 40, 1180, 664], "cams": [[40, 752, 380, 214], [450, 752, 380, 214], [860, 752, 380, 214]], "panel": [1290, 40, 590, 1000], "cut": 70}, "secretRule": "+1 таємний бал щоразу, коли гравець звертається до Вафельки напряму: «Вафелько, …»", "ua": [{"text": "Свій перший стрім Вафелька провела в Terraria у березні 2019-го, і одним із трьох глядачів була її мама.", "error": "в Terraria", "fix": "Перший стрім був у Minecraft"}, {"text": "Найдовший стрім Вафельки тривав 31 годину, і за весь цей час вона жодного разу не заснула в кадрі.", "error": "жодного разу не заснула в кадрі", "fix": "Вона проспала в кадрі 40 хвилин"}, {"text": "Кота Вафельки звуть Шпрот, бо кошеням він до смерті боявся консервних банок.", "error": "до смерті боявся консервних банок", "fix": "Він крав шпроти просто зі столу"}, {"text": "У Вафельки чорний пояс з карате.", "error": null, "fix": "Усе правда"}, {"text": "Понад 1400 годин у The Sims 4 — особистий рекорд Вафельки в Steam.", "error": "The Sims 4", "fix": "1400 годин — у Stardew Valley"}, {"text": "Свого першого модератора, Сашка, Вафелька знайшла в лобі Dota 2 у 2020 році.", "error": "у 2020 році", "fix": "Це було у 2018-му"}, {"text": "Монітор Вафелька розбила, коли через Cuphead жбурнула геймпад у диван.", "error": "Монітор", "fix": "Геймпад відскочив від дивана й розбив лампу"}, {"text": "У 2021 році Вафелька випадково потрапила в рекламу майонезу, просто стоячи в черзі в супермаркеті.", "error": null, "fix": "Усе правда"}, {"text": "Емоут vafelkaCry для каналу намалювала найкраща подруга Вафельки.", "error": "найкраща подруга", "fix": "Його намалювала сестра"}, {"text": "Народилася Вафелька у Львові, а зараз живе в Кропивницькому.", "error": "у Львові, а зараз живе в Кропивницькому", "fix": "Навпаки: народилася в Кропивницькому, живе у Львові"}, {"text": "Найдивніша робота Вафельки — аніматорка в костюмі зайця.", "error": "зайця", "fix": "Костюм був курки"}, {"text": "В Ісландії Вафелька випадково зустріла свою шкільну вчительку математики.", "error": null, "fix": "Усе правда"}, {"text": "Вафелька двічі починала Dark Souls і жодного разу не дійшла до кінця.", "error": "двічі", "fix": "Вона починала чотири рази"}], "pointless": [{"cat": "Пробна: що можна покласти в пельмені", "dur": 30, "valid": []}, {"cat": "Ігри, які Вафелька стрімила найчастіше", "dur": 100, "valid": [["Stardew Valley", "Стардью", "Stardew"], ["Minecraft", "Майнкрафт", "Майн"], ["Hearthstone", "Хартстоун", "ХС"], ["Dark Souls", "Дарк Соулс"], ["Phasmophobia", "Фазмофобія", "Фазма"], ["Lethal Company", "Летал Компані"], ["The Sims 4", "Sims 4", "Сімс 4", "Сімс"], ["Baldur's Gate 3", "Baldurs Gate 3", "BG3", "Балдурс Гейт 3"]]}, {"cat": "Фрази, які Вафелька постійно каже на стрімі", "dur": 100, "valid": [["ну що, погнали", "ну шо погнали", "погнали"], ["чат, не починай", "чат не начинай", "чат не починай"], ["пельмень мені в руку", "пельмень в руку"], ["оу-оу", "оу оу"]]}, {"cat": "Улюблені серіали й аніме Вафельки", "dur": 100, "valid": [["Arcane", "Аркейн", "Аркейн"], ["Друзі", "Friends"], ["Атака титанів", "Attack on Titan", "AOT"], ["Шерлок", "Sherlock"], ["Ходячі мерці", "The Walking Dead", "Walking Dead"]]}], "liar": [{"player": -1, "text": "Мій найбільший рейд — 340 людей."}, {"player": -1, "text": "Одного разу я дві години стрімила з вимкненим мікрофоном, а чат писав мені капсом."}, {"player": -1, "text": "Найдурніша моя покупка — крісло-яйце за 9 000 гривень, у яке я не влажу."}, {"player": -1, "text": "Я вмію жонглювати чотирма мандаринами."}, {"player": -1, "text": "Мій найдивніший донат — 69 гривень із підписом «купи коту шапку»."}, {"player": -1, "text": "Я обожнюю пельмені зі згущенкою."}], "closest": [{"q": "Скільки годин тривав найдовший стрім Вафельки?", "answer": 31, "unit": "година", "note": "Сабатон, на якому вона проспала в кадрі 40 хвилин", "dur": 45}, {"q": "Скільки годин у Вафельки в Stardew Valley?", "answer": 1400, "unit": "годин", "note": "Її особистий рекорд у Steam", "dur": 45}, {"q": "Скільки людей прийшло в найбільшому рейді на канал Вафельки?", "answer": 340, "unit": "людей", "note": "", "dur": 45}, {"q": "Скільки гривень було в найдивнішому донаті Вафельки?", "answer": 69, "unit": "гривень", "note": "Підпис: «купи коту шапку»", "dur": 45}, {"q": "Скільки коштувало крісло-яйце, у яке Вафелька не влазить?", "answer": 9000, "unit": "гривень", "note": "", "dur": 45}, {"q": "Скільки глядачів було на першому стрімі Вафельки?", "answer": 3, "unit": "глядачі", "note": "Одна з них — мама", "dur": 45}, {"q": "Скільки разів Вафелька починала Dark Souls?", "answer": 4, "unit": "рази", "note": "І жодного разу не пройшла", "dur": 45}]}};
+const EP_NAMES={probnyi2:'Пробний 2: Скільки-скільки?!',probnyi:'Пробний 1: Дивно, але факт',gaming:'Випуск 1: Геймінг 2020-х',vafelka:'Пілот про гостя (приклад, Вафелька)'};
+const DEFAULT=EPISODES.probnyi2;
+
+/* =================== УТИЛІТИ =================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().replace(/@\S+/g,' ').replace(/[’'ʼ`´]/g,'').replace(/ё/g,'е').replace(/[^\p{L}\p{N} ]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,60);
+const lev=(a,b)=>{if(a===b)return 0;const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+const digs=x=>(x.match(/\d+/g)||[]).join(',');
+const close=(a,b)=>{if(!a||!b)return false;if(a===b)return true;if(digs(a)!==digs(b))return false;const L=Math.min(a.length,b.length);const lim=L>=8?2:L>=4?1:0;return lim>0&&lev(a,b)<=lim};
+const plural=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'відповідь':a>=2&&a<=4&&(b<12||b>14)?'відповіді':'відповідей'};
+const pluralV=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'голос':a>=2&&a<=4&&(b<12||b>14)?'голоси':'голосів'};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* =================== СЦЕНА (спільний рендер) =================== */
+const rng=seed=>()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function burst(cx,cy,rx,ry,n,seed){const r=rng(seed);const p=[];for(let k=0;k<n*2;k++){const a=k/(n*2)*Math.PI*2;const f=k%2?0.72+r()*0.08:1+r()*0.16;p.push((cx+Math.cos(a)*rx*f).toFixed(1)+','+(cy+Math.sin(a)*ry*f).toFixed(1))}return p.join(' ')}
+function speedLines(cx,cy,n,r0,seed){const r=rng(seed);let d='';for(let k=0;k<n;k++){const a=r()*Math.PI*2,w=0.003+r()*0.009,R0=r0*(0.75+r()*0.6),R1=1700;d+=`M${(cx+Math.cos(a)*R0).toFixed(0)},${(cy+Math.sin(a)*R0).toFixed(0)}L${(cx+Math.cos(a-w)*R1).toFixed(0)},${(cy+Math.sin(a-w)*R1).toFixed(0)}L${(cx+Math.cos(a+w)*R1).toFixed(0)},${(cy+Math.sin(a+w)*R1).toFixed(0)}Z`}return d}
+const BOOM=burst(280,105,272,98,13,3),BOOMB=burst(450,165,460,175,16,11);
+const DEF_LAYOUT={host:[40,40,1180,664],cams:[[40,752,380,214],[450,752,380,214],[860,752,380,214]],panel:[1290,40,590,1000],cut:70};
+const ACC={title:'0,240,255',cl:'0,240,255',ua:'0,240,255',pl:'255,196,0',liar:'255,70,190',scores:'57,255,140',final:'57,255,140',chat:'255,70,190'};
+const KJ={title:['番組','本気'],cl:['数','ぴったり'],ua:['誤','間違い'],pl:['零','ゼロ'],liar:['嘘','嘘つき'],scores:['点','得点'],final:['謎','秘密'],chat:['民','最強']};
+function hl(text,err){if(!err)return esc(text);const i=text.indexOf(err);if(i<0)return esc(text);return esc(text.slice(0,i))+'<mark>'+esc(err)+'</mark>'+esc(text.slice(i+err.length))}
+function boomHTML(name,line,big){return `<div class="boom slam${big?' big gold':''}"><svg viewBox="0 0 ${big?'900 330':'560 210'}"><polygon points="${big?BOOMB:BOOM}"/></svg><div class="t"><b>${esc(name)}</b>${line?`<span>${esc(line)}</span>`:''}</div></div>`}
+function votesHTML(a,b,la,lb){const t=a+b,pa=t?a/t:.5;const d=x=>Math.round(100+90*x);return `<div class="votes pop"><div class="vc" style="width:${d(pa)}px;height:${d(pa)}px">${t?Math.round(pa*100):0}%<small>${la}</small></div><span class="vs">VS</span><div class="vc b" style="width:${d(1-pa)}px;height:${d(1-pa)}px">${t?100-Math.round(pa*100):0}%<small>${lb}</small></div></div>`}
+const RC=2*Math.PI*118;
+function parseNum(str){const m=String(str).toLowerCase().replace(/\u00a0/g,' ').match(/(-?\d[\d ]*(?:[.,]\d+)*)\s*(k|к|тис\S*|m|м|млн\S*|мільйон\S*|kk)?/);if(!m)return null;let t=m[1].replace(/ /g,'');
+ if(/^-?\d{1,3}([.,]\d{3})+$/.test(t)&&!/[.,]\d{3}[.,]\d{1,2}$/.test(t))t=t.replace(/[.,]/g,'');else{const lc=Math.max(t.lastIndexOf('.'),t.lastIndexOf(','));if(lc>=0)t=t.slice(0,lc).replace(/[.,]/g,'')+'.'+t.slice(lc+1)}
+ let v=parseFloat(t);if(!isFinite(v))return null;const u=m[2]||'';if(/^(k|к|тис)/.test(u))v*=1e3;else if(/^(m|м|млн|мільйон|kk)/.test(u))v*=1e6;return v}
+const fmt=n=>n==null||!isFinite(n)?'—':Number(n).toLocaleString('uk-UA',{maximumFractionDigits:2});
+const median=a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y),k=b.length>>1;return b.length%2?b[k]:(b[k-1]+b[k])/2};
+const ringSVG=(i,c)=>{const v=c.s==null?100:c.s;return `<svg viewBox="-150 -150 300 300"><circle class="trk" r="118"/><circle class="bd" r="140"/><circle class="bd" r="96"/><circle class="mt${c.w?' w':''}" id="f${i}" r="118" transform="rotate(-90)" stroke-dasharray="${RC.toFixed(1)}" stroke-dashoffset="${(RC*(1-v/100)).toFixed(1)}"/></svg>`};
+const box=r=>`left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px`;
+function stageHTML(V){
+ const P=V.players,sc=V.scene,[bk,k1]=KJ[sc]||KJ.title,L=V.layout||DEF_LAYOUT,[px,py,pw,ph]=L.panel,cut=L.cut??70;
+ const lines=(sc==='ua'&&(V.ua.buzz!=null||V.ua.revealed))||(sc==='liar'&&(V.liar.buzz!=null||V.liar.revealed))||(sc==='final'&&V.ruleShown);
+ const poly=`${px-10},0 1920,0 1920,1080 ${px-10-cut},1080`;
+ const edge=`M${px-10},0 L${px-10-cut},1080`;
+ const cx=px+pw/2,cy=py+ph*.42;
+ let h=`<svg class="deco" viewBox="0 0 1920 1080"><defs><clipPath id="pc"><polygon points="${poly}"/></clipPath></defs>`+
+  (sc==='title'?'':`<polygon class="pbg" points="${poly}"/><g clip-path="url(#pc)">${lines?`<path class="lines" d="${speedLines(cx,cy,110,300,7)}"/>`:''}</g><path class="pedge" d="${edge}"/>`)+`</svg>`;
+ if(sc!=='title')h+=`<div class="bgk" style="left:${px+pw/2-230}px;top:${py+ph*.42-230}px">${bk}</div><div class="vk in" style="left:${1920-82}px;top:${py+150}px;font-size:56px">${esc(k1)}</div>`;
+ // зони камер
+ const showPh=V.showSlots;
+ h+=`<div class="zone${showPh?' ph':''}" style="${box(L.host)}">${showPh?'КАМЕРА ВЕДУЧОГО':''}<div class="cm tl"></div><div class="cm tr"></div><div class="cm br"></div><div class="cm bl"></div></div>`;
+ const hot=V.hot;
+ h+=L.cams.map((r,i)=>{const p=P[i]||{name:'',score:0,secret:0};const c=(sc==='pl'&&V.pl.phase==='board'&&V.pl.cols[i])||{};
+  const ring=sc==='pl'&&V.pl.phase==='board'&&c.s!=null||(sc==='pl'&&V.pl.phase==='board'&&V.anim&&V.anim[i]);
+  return `<div class="zone slot${hot===i?' hot':''}${showPh?' ph':''}" style="${box(r)}">${showPh?'ГРАВЕЦЬ '+(i+1):''}<div class="cm tl"></div><div class="cm tr"></div><div class="cm br"></div><div class="cm bl"></div>`+
+  (ring?`<div class="rg pop">${ringSVG(i,c)}<div class="num" id="n${i}">${c.s==null?'':c.s}</div>${c.pts?`<div class="star pop">${esc(c.pts)}</div>`:''}</div>${c.a?`<div class="ansl in">${esc(c.a)}</div>`:''}`:'')+
+  `<div class="rib">${esc(p.name)}</div>${ring?'':`<div class="medal">${p.score}</div>${V.showSecret?`<div class="star">${p.secret}</div>`:''}`}`+
+  (sc==='cl'&&V.cl.revealed&&V.cl.guesses[i]!=null?`<div class="ansl in">${fmt(V.cl.guesses[i])} · ±${fmt(V.cl.dist[i])}</div>${V.cl.pts[i]?`<div class="star pop" style="left:auto;bottom:auto;right:-14px;top:-34px;width:86px;height:86px;font-size:26px">+${V.cl.pts[i]}</div>`:''}`:'')+
+  (hot===i?`<div class="sfx pop" style="--r:-10deg">ドン!</div>`:'')+`</div>`}).join('');
+ if(sc==='title'){
+  return h+`<div class="ttl"><div class="timer slam" style="font-size:150px;line-height:1.05;text-align:center;text-wrap:balance">${esc(V.title)}</div><div class="cute pop" style="--r:-3deg"><span class="n">${esc(V.theme)}</span><span class="k">(ﾉ◕ヮ◕)ﾉ*:・ﾟ✧</span></div><div class="tl1 mono in">${esc(V.episode)}</div></div>`;
+ }
+ let m='',hint='';
+ const keys=(a,b)=>`<i>чат ▸</i><span class="key">1</span>${a}<br><span class="key">2</span>${b}`;
+ if(sc==='cl'){
+  const c=V.cl;
+  m=`<div class="tl1 mono in">Раунд 01 // ближче за всіх<br><b>${String(c.n).padStart(2,'0')} / ${c.total}</b></div><div class="bub in">${esc(c.q)}</div>`;
+  if(c.revealed){const big=String(fmt(c.answer)).length>9?96:String(fmt(c.answer)).length>6?120:150;
+   m+=`<div class="timer slam" style="font-size:${big}px">${fmt(c.answer)}</div>`+(c.unit?`<div class="cnt mono" style="margin-top:-18px">${esc(c.unit)}</div>`:'')+(c.note?`<div class="stk pop" style="--r:-2deg;font-size:22px">${esc(c.note)}</div>`:'');
+   if(c.count)m+=`<div class="cnt mono">медіана чату: <b style="color:var(--paper)">${fmt(c.median)}</b>${c.top.length?'<br>найточніші: '+c.top.map(x=>esc(x.u)+' ('+fmt(x.v)+')').join(' · '):''}</div>`+(c.chatWins?`<div class="cute pop" style="--r:3deg"><span class="n" style="font-size:34px">Чат ближчий за всіх!</span><span class="k">ヽ(°〇°)ﾉ</span></div>`:'');
+  }else if(c.phase==='collect'){m+=`<div class="timer" id="timer"></div><div class="cnt mono">чат: ${c.count}</div>`;hint='<i>чат ▸</i> напишіть число<br>рахується перше число від кожного'}
+  else m+=`<div class="cnt mono">${c.count?'чат відповів: '+c.count:'гравці думають…'}</div>`;
+ }else if(sc==='ua'){
+  const c=V.ua;
+  m=`<div class="tl1 mono in">Раунд 01 // знайди помилку<br><b>${String(c.n).padStart(2,'0')} / ${c.total}</b></div><div class="bub in">${c.revealed?hl(c.text,c.error):esc(c.text)}</div>`;
+  if(c.revealed){m+=c.error?`<div class="stk pop" style="--r:-2deg"><small>ПРАВИЛЬНО</small>${esc(c.fix)}</div>`:(()=>{const x=(c.fix||'').replace(/^Усе правда[:,.]?\s*/,'');return `<div class="cute pop" style="--r:-3deg"><span class="n">Усе правда!</span><span class="k">(◕‿◕)♡</span></div>`+(x?`<div class="stk pop" style="--r:2deg;font-size:24px">${esc(x[0].toUpperCase()+x.slice(1))}</div>`:'')})();m+=votesHTML(c.vy,c.vn,'Є ПОМИЛКА','УСЕ ПРАВДА')}
+  else if(c.buzz!=null)m+=boomHTML(P[c.buzz].name,'ЕМ, ВЗАГАЛІ-ТО…!');
+  else m+=`<div class="cnt mono">голосів у чаті: ${c.vy+c.vn}</div>`;
+  if(!c.revealed)hint=keys('є помилка','усе правда');
+ }else if(sc==='pl'){
+  const s=V.pl;
+  if(s.phase==='collect'||s.phase==='idle'){
+   m=`<div class="tl1 mono in">Раунд 02 // pointless із чатом</div><div class="bub in">${esc(s.cat)}</div><div class="timer" id="timer">${s.phase==='idle'?s.dur:''}</div><div class="cnt mono" id="cnt">${s.total} ${plural(s.total)}</div>`;
+   hint=s.phase==='collect'?'<i>чат ▸</i> одна відповідь<br>рахується лише перше повідомлення':'<i>чат ▸</i> готуйтеся писати';
+  }else if(s.phase==='top'){
+   m=`<div class="tl1 mono in">${esc(s.cat)}<br><b>що писав чат</b></div><div class="bub lst in"><div class="top">${s.top.map(x=>`<div><span>${esc(x.k)}</span><b>${x.p}</b></div>`).join('')||'<div>Порожньо</div>'}</div></div>`;
+  }else{
+   m=`<div class="tl1 mono in">Раунд 02 // pointless</div><div class="bub in">${esc(s.cat)}</div><div class="cnt mono">відповіли: ${s.total}</div><div class="tl1 mono" style="color:var(--paper)">ціна відповіді — на камері гравця<br><i style="color:var(--c);font-style:normal">0 = POINTLESS</i></div>`;
+  }
+ }else if(sc==='liar'){
+  const c=V.liar;
+  m=`<div class="tl1 mono in">Раунд 03 // сам собі брехун<br><b>${String(c.n).padStart(2,'0')} / ${c.total}</b></div><div class="rib in" style="font-size:30px">Читає: ${esc(c.reader)}</div>`;
+  if(c.revealed){m+=`<div class="bub in">${esc(c.text)}</div>`+(c.lied?boomHTML('БРЕХНЯ!','правдива версія в баблі'):`<div class="cute pop" style="--r:-3deg"><span class="n">Чиста правда</span><span class="k">(｡•̀ᴗ-)✧</span></div>`)+votesHTML(c.vy,c.vn,'БРЕШЕ','ПРАВДА')}
+  else if(c.buzz!=null)m+=boomHTML(P[c.buzz].name,'ЕМ, ВЗАГАЛІ-ТО…!');
+  else m+=`<div class="timer slam" style="font-size:84px;line-height:1.1">Бреше<br>чи ні?</div><div class="cnt mono">голосів у чаті: ${c.vy+c.vn}</div>`;
+  if(!c.revealed)hint=keys('бреше','каже правду');
+ }else if(sc==='scores'||sc==='final'){
+  const order=P.map((p,i)=>({...p,i})).sort((a,b)=>b.score-a.score);const showWin=sc==='scores'||V.ruleShown;
+  if(sc==='final')m=`<div class="tl1 mono in">таємне правило</div>`+(V.ruleShown?`<div class="cute pop" style="--r:-2deg"><span class="n" style="font-size:30px;line-height:1.4">${esc(V.secretRule)}</span><span class="k">(⊙_⊙;)</span></div>`:`<div class="timer slam" style="font-size:150px">???</div>`);
+  else m=`<div class="tl1 mono in">рахунок</div>`;
+  m+=`<div class="pod">${order.map((p,k)=>`<div class="prow${showWin&&k===0?' win':''} pop"><div class="medal">${p.score}</div><div class="rib">${esc(p.name)}</div></div>`).join('')}</div>`;
+ }else if(sc==='chat'){
+  m=`<div class="tl1 mono in">найбільші зануди чату</div><div class="bub lst in"><div class="top">${V.chatTop.map((x,i)=>`<div><span>${i+1}. ${esc(x.u)}</span><b>${x.p}</b></div>`).join('')||'<div>Поки що ніхто</div>'}</div></div>`;
+ }
+ h+=`<div class="pn" style="${box(L.panel)}"><div class="logo">${esc(V.title)}</div><div class="meta mono">${esc(V.episode)} // ${esc(V.theme)}</div><div class="mid">${m}</div>${hint?`<div class="chint mono">${hint}</div>`:''}</div>`;
+ if(V.flash)h+=`<div class="abs" style="left:${Math.round(L.host[0]+L.host[2]/2-450)}px;top:${Math.round(L.host[1]+L.host[3]/2-165)}px">${boomHTML('POINTLESS!','ゼロ!',true)}</div>`;
+ return h;
+}
+function sceneKey(V){return [V.scene,V.cl.n,V.cl.phase,V.cl.revealed,V.ua.n,V.ua.revealed,V.ua.buzz,V.pl.phase,V.pl.cat,V.liar.n,V.liar.revealed,V.liar.buzz,V.ruleShown,V.showSlots,V.pl.cols.map(c=>(c.pts||'')+(c.s!=null?'s':'')).join()].join('|')}
+function makeStage(el){
+ let V=null,anim={},flashT=0,lastKey='';
+ function draw(){if(!V)return;const k=sceneKey(V)+(Date.now()<flashT?'F':'');el.classList.toggle('still',k===lastKey);lastKey=k;
+  el.style.setProperty('--rgb',V.hot!=null?'255,35,64':(ACC[V.scene]||ACC.title));el.style.setProperty('--bga',V.bga);
+  el.innerHTML=stageHTML({...V,flash:Date.now()<flashT});applyAnim()}
+ function applyAnim(){const now=performance.now();for(const i in anim){const a=anim[i];const k=Math.min(1,(now-a.t0)/2600);const e=1-Math.pow(1-k,3);const v=100-(100-a.to)*e;const f=el.querySelector('#f'+i),n=el.querySelector('#n'+i);if(f)f.setAttribute('stroke-dashoffset',(RC*(1-v/100)).toFixed(1));if(n)n.textContent=Math.round(v);if(k>=1){delete anim[i];if(a.to===0&&!a.w){flashT=Date.now()+2200;draw();setTimeout(draw,2300)}}}}
+ function loop(){const ea=V&&V.scene==='pl'&&V.pl.phase==='collect'?V.pl.endAt:V&&V.scene==='cl'&&V.cl.phase==='collect'?V.cl.endAt:0;if(ea){const t=el.querySelector('#timer');if(t)t.textContent=Math.max(0,Math.ceil((ea-Date.now())/1000))}if(Object.keys(anim).length)applyAnim();requestAnimationFrame(loop)}
+ requestAnimationFrame(loop);
+ return{update(v,ev){V=v;if(ev&&ev.type==='reveal'&&(!ev.at||Date.now()-ev.at<4000)){anim[ev.i]={to:ev.score,w:ev.w,t0:matchMedia('(prefers-reduced-motion: reduce)').matches?-1e9:performance.now()}}draw()}};
+}
+function fit(el,box){const W=box.clientWidth||innerWidth,H=box.clientHeight||innerHeight;const k=Math.min(W/1920,H/1080);el.style.transform=`translate(${(W-1920*k)/2}px,${(H-1080*k)/2}px) scale(${k})`}
+
+/* =================== МЕРЕЖА =================== */
+const HP=(()=>{const o={mode:''};for(const x of location.hash.slice(1).split('&')){if(!x)continue;const i=x.indexOf('=');if(i<0){if(!o.mode)o.mode=x}else o[x.slice(0,i)]=decodeURIComponent(x.slice(i+1))}return o})();
+const BROKERS=HP.b?[HP.b]:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const rid=n=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let s='';for(const x of crypto.getRandomValues(new Uint8Array(n)))s+=a[x%a.length];return s};
+function netConnect(subs,onMsg,onStatus){let i=0,cl=null,ok=false,timer=null;
+ const go=()=>{if(!window.mqtt){onStatus("немає бібліотеки зв'язку — перевірте інтернет",false);return}
+  const url=BROKERS[i%BROKERS.length];onStatus('підключення…',false);ok=false;
+  try{cl=mqtt.connect(url,{clientId:'emvz_'+rid(10),reconnectPeriod:3000,connectTimeout:8000,clean:true})}catch(e){i++;setTimeout(go,1500);return}
+  clearTimeout(timer);timer=setTimeout(()=>{if(!ok){try{cl.end(true)}catch(e){}i++;go()}},10000);
+  cl.on('connect',()=>{ok=true;onStatus('онлайн',true);if(subs.length)cl.subscribe(subs)});
+  cl.on('reconnect',()=>onStatus('перепідключення…',false));cl.on('offline',()=>onStatus('офлайн, перепідключаюсь…',false));
+  cl.on('message',(t,m)=>{try{onMsg(t,JSON.parse(m.toString()))}catch(e){}})};
+ go();return{pub(t,o,retain){if(cl&&cl.connected)cl.publish(t,JSON.stringify(o),{qos:0,retain:!!retain})},get ok(){return ok}}}
+const topics=(room,sk)=>({s:`emvz/v1/${room}/${sk}/s`,p:`emvz/v1/${room}/p`,i:`emvz/v1/${room}/in`});
+let AC=null;
+function beep(kind){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime;
+ const seq=kind==='buzz'?[[660,0,.12],[880,.12,.3]]:kind==='good'?[[784,0,.1],[1047,.1,.28]]:[[200,0,.35]];
+ for(const[f,a,b]of seq){const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+a);g.gain.exponentialRampToValueAtTime(.22,t+a+.01);g.gain.exponentialRampToValueAtTime(.0001,t+b);o.connect(g).connect(AC.destination);o.start(t+a);o.stop(t+b+.03)}}catch(e){}}
+
+/* =================== РЕЖИМ СЦЕНИ =================== */
+if(HP.mode==='stage'||/[?&]stage\b/.test(location.search)){
+ document.title='Ем, взагалі-то… — сцена';
+ document.documentElement.className='stagemode';
+ $('app').outerHTML='<div class="stage" id="st"></div>';
+ const el=$('st'),S=makeStage(el);
+ const rf=()=>fit(el,document.body);addEventListener('resize',rf);rf();
+ let lastT=0;
+ const take=d=>{if(!d||!d.v||(d.t&&d.t<=lastT))return;lastT=d.t||Date.now();if(d.ev&&d.ev.type==='buzz'&&d.ev.at&&Date.now()-d.ev.at<4000)beep('buzz');S.update(d.v,d.ev)};
+ if(HP.r&&HP.k)netConnect([topics(HP.r,HP.k).s],(t,d)=>take(d),()=>{});
+ addEventListener('message',e=>{if(e.data&&e.data.__show)take(e.data)});
+ try{new BroadcastChannel('emshow').onmessage=e=>take(e.data)}catch(e){}
+ addEventListener('storage',e=>{if(e.key==='evt-live')try{take(JSON.parse(e.newValue))}catch(x){}});
+ setInterval(()=>{const d=store.get('evt-live');if(d)take(d)},700);
+ const d0=store.get('evt-live');if(d0)take(d0);else el.innerHTML='<div class="main"><div class="tl1 mono">чекаю на пульт…</div></div>';
+ if(window.opener)try{window.opener.postMessage({__stageReady:true},'*')}catch(e){}
+}else if(HP.mode==='play'){
+/* =================== СТОРІНКА ГРАВЦЯ =================== */
+ document.title='Ем, взагалі-то… — гравець';document.body.className='plmode';
+ const ME=+HP.p||0,K=HP.k||'',T=topics(HP.r||'','');
+ $('app').outerHTML=`<main id="pg"><header><div class="pt">Ем, взагалі-то…</div><div id="pst" class="pst">підключення…</div></header>
+  <h1 id="pname">Гравець ${ME+1}</h1><div id="pscene" class="psc">Чекаємо на ведучого…</div>
+  <button id="buzz" class="buzz" disabled><span>ЕМ,<br>ВЗАГАЛІ-ТО!</span></button><div id="pbz" class="pbz"></div>
+  <section id="pq" class="pq" hidden></section>
+  <form id="fnum" class="pf" hidden><input id="inum" inputmode="decimal" autocomplete="off" placeholder="твоє число"><button>Надіслати</button></form>
+  <form id="ftxt" class="pf" hidden><input id="itxt" autocomplete="off" placeholder="твоя відповідь"><button>Надіслати</button></form>
+  <div id="psent" class="psent"></div><ol id="pscore" class="psco"></ol></main>`;
+ let S=null,net=null,mine={cl:'',pl:''},lastKey='';
+ const send=(type,val)=>{if(net)net.pub(T.i,{p:ME,k:K,type,val,t:Date.now()})};
+ if(!HP.r){$('pscene').textContent='Посилання неповне: попросіть у ведучого нове.'}
+ else{net=netConnect([T.p],(t,d)=>{S=d;render()},(s,on)=>{$('pst').textContent=s;$('pst').className='pst'+(on?' on':'')});setInterval(()=>send('hello'),8000);setTimeout(()=>send('hello'),1500)}
+ $('buzz').onclick=()=>{beep('buzz');try{navigator.vibrate&&navigator.vibrate(90)}catch(e){}send('buzz');$('buzz').classList.add('hit');setTimeout(()=>$('buzz').classList.remove('hit'),300)};
+ $('fnum').onsubmit=e=>{e.preventDefault();const v=$('inum').value.trim();if(!v)return;send('num',v);mine.cl=v;$('psent').textContent='Надіслано: '+v;try{navigator.vibrate&&navigator.vibrate(40)}catch(x){}};
+ $('ftxt').onsubmit=e=>{e.preventDefault();const v=$('itxt').value.trim();if(!v)return;send('text',v);mine.pl=v;$('psent').textContent='Надіслано: '+v;try{navigator.vibrate&&navigator.vibrate(40)}catch(x){}};
+ function render(){if(!S)return;const nm=S.names[ME]||('Гравець '+(ME+1));$('pname').textContent=nm;
+  const key=S.scene+'|'+(S.cl&&S.cl.n)+'|'+(S.pl&&S.pl.cat)+'|'+(S.liar&&S.liar.n);if(key!==lastKey){lastKey=key;mine={cl:'',pl:''};$('inum').value='';$('itxt').value='';$('psent').textContent=''}
+  const sc=S.scene,b=S.buzz||{};let lab='Чекаємо на ведучого…',q='';
+  if(sc==='cl'){lab='Раунд 1 · Ближче за всіх';q=S.cl.q+(S.cl.revealed?`<b>Відповідь: ${fmt(S.cl.answer)} ${esc(S.cl.unit||'')}</b>`:'')}
+  else if(sc==='pl'){lab='Раунд 2 · Pointless';q=esc(S.pl.cat)}
+  else if(sc==='liar'){lab='Раунд 3 · Сам собі брехун';q=S.liar.reader===ME?'Ти читаєш картку. Можеш змінити одну деталь.':`Читає ${esc(S.liar.readerName)}. Здається, що бреше? Тисни кнопку!`}
+  else if(sc==='ua'){lab='Знайди помилку'}else if(sc==='title')lab='Шоу починається';else if(sc==='scores')lab='Рахунок';else if(sc==='final')lab='Фінал';
+  $('pscene').textContent=lab;$('pq').hidden=!q;$('pq').innerHTML=sc==='cl'?esc(S.cl.q)+(S.cl.revealed?`<b>Відповідь: ${fmt(S.cl.answer)} ${esc(S.cl.unit||'')}</b>`:''):q;
+  const open=!!b.open&&b.reader!==ME;$('buzz').disabled=!open;
+  $('pbz').textContent=b.who==null?(open?'Кнопка відкрита':''):(b.who===ME?'Ти перший! Відповідай':'Першим натиснув(-ла) '+(S.names[b.who]||''));
+  $('fnum').hidden=!(sc==='cl'&&!S.cl.revealed);$('ftxt').hidden=!(sc==='pl'&&S.pl.open&&S.pl.open[ME]);
+  if(sc==='cl'&&S.cl.revealed&&mine.cl)$('psent').textContent='Твоя відповідь: '+mine.cl;
+  $('pscore').innerHTML=S.names.map((n,i)=>`<li class="${i===ME?'me':''}"><span>${esc(n)}</span><b>${S.scores[i]}</b></li>`).join('')}
+}else{
+
+/* =================== ПУЛЬТ =================== */
+let C=store.get('evt-content-v4')||structuredClone(DEFAULT);
+let G=store.get('evt-game-v4')||null;
+function freshGame(){return{bga:.55,scene:'title',players:C.players.map(n=>({name:n,score:0,secret:0})),showSecret:true,ruleShown:false,
+ cl:{i:0,phase:'ask',endAt:0,raw:{},guesses:['','',''],revealed:false,awarded:false},ua:{i:0,revealed:false,buzz:null,votes:{}},pl:{ci:0,phase:'idle',endAt:0,raw:{},alias:{},cols:[{},{},{}]},liar:{i:0,revealed:false,buzz:null,votes:{},lied:null},chat:{},hist:[]}}
+if(!G||!G.players)G=freshGame();if(!G.cl)G.cl=freshGame().cl;
+const save=()=>{store.set('evt-game-v4',G)};
+
+/* ---------- скелет пульта ---------- */
+document.body.className='ctl';
+$('app').outerHTML=`<div id="ctl"><aside id="side">
+ <h1>Ем, взагалі-то<span>…</span> пульт</h1>
+ <div class="box"><b>Онлайн-кімната</b>
+  <div id="nst" class="st off">Зв'язок: <b>підключення…</b></div>
+  <div class="row"><input id="nbase" placeholder="адреса сайту, напр. https://нік.github.io/em-vzahali-to/" autocomplete="off"></div>
+  <div id="nlinks" style="display:flex;flex-direction:column;gap:6px"></div>
+  <div class="row"><button id="nnew">Нова кімната</button><span class="hint" style="flex:1">кімната: <b id="nroom"></b></span></div>
+ </div>
+ <div class="box"><b>Сцена й чат</b>
+  <div class="row"><button class="go" id="openStage">Відкрити сцену у вікні</button><button id="copyUrl">Копіювати адресу сцени</button></div>
+  <p class="hint" id="urlHint">Адреса для OBS Browser Source з’явиться після натискання.</p>
+  <label class="hint">Прозорість фону панелі: <b id="bgaV"></b><input type="range" id="bga" min="0" max="100" step="5"></label>
+  <label class="hint"><input type="checkbox" id="slots" style="width:auto;min-height:0"> Показати розмітку камер (для налаштування в OBS)</label>
+  <p class="hint">Координати камер і панелі задаються в JSON, у полі layout: [x, y, ширина, висота] у пікселях сцени 1920×1080.</p>
+  <div class="row"><input id="chan" placeholder="канал Twitch" autocomplete="off"><button id="conn" class="go">Підключити</button></div>
+  <label class="hint"><input type="checkbox" id="demo" style="width:auto;min-height:0"> Демо-чат (фейкові глядачі для тесту)</label>
+  <div id="cst" class="st off">Чат: <b>не підключено</b></div>
+ </div>
+ <div class="box"><b>Гравці · клавіші <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> натиснули кнопку · <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> таємний бал</b><div class="pl3" id="pl3"></div>
+  <div class="row"><button id="undo">Скасувати останнє</button><label class="hint" style="flex:1"><input type="checkbox" id="showSec" style="width:auto;min-height:0"> Показувати таємні бали глядачам</label></div></div>
+ <div class="tabs" id="tabs"></div>
+ <div id="panel" style="display:flex;flex-direction:column;gap:12px"></div>
+ <div class="box"><b>Випуск</b>
+  <div class="row"><select id="epSel">${Object.keys(EPISODES).map(k=>`<option value="${k}">${EP_NAMES[k]}</option>`).join('')}</select><button class="go" id="epLoad">Відкрити</button></div>
+  <div class="row"><label class="hint" style="flex:1">Або файл випуску (.json): <input type="file" id="epFile" accept=".json,application/json"></label></div>
+  <div class="row"><button id="epSave">Зберегти поточний у файл</button></div>
+  <p class="hint" id="epMsg">Зараз: <b id="epNow"></b>. Відкриття випуску обнуляє рахунок.</p></div>
+ <details class="box"><summary style="cursor:pointer">Контент випуску (JSON)</summary>
+  <p class="hint">closest: питання раунду 1 (q — питання, answer — число, unit — одиниці, note — пояснення, dur — секунди на збір чату) · pointless: категорії з правильними відповідями й синонімами · liar: картки брехуна (player — індекс гравця 0–2 або -1, якщо читає гість).</p>
+  <textarea id="json"></textarea><div class="row"><button class="go" id="applyJson">Застосувати</button><button id="resetJson">Повернути стандартний</button></div><p class="hint" id="jsonMsg"></p></details>
+ <details class="box"><summary style="cursor:pointer">Новий випуск</summary><p class="hint">Обнуляє рахунок, бали чату й прогрес раундів. Контент лишається.</p><button class="bad" id="newGame">Почати з нуля</button></details>
+</aside>
+<section id="prevWrap"><div class="st">Прев'ю сцени (те, що бачать глядачі)</div><div id="prev"><div class="stage" id="pst"></div></div>
+<p class="hint">OBS: Browser Source → адреса сцени (кнопка «Копіювати адресу сцени»), 1920×1080. Сам пульт відкрийте в OBS як док: Docks → Custom Browser Docks, та сама адреса без #stage. Тоді фон сцени буде прозорим. Гравці сцену бачити не мають.</p></section></div>`;
+
+const prev=makeStage($('pst'));const rfp=()=>fit($('pst'),$('prev'));addEventListener('resize',rfp);new ResizeObserver(rfp).observe($('prev'));
+let stageWin=null;
+$('openStage').onclick=()=>{stageWin=window.open(stageUrl(),'emstage','width=1280,height=720');setTimeout(push,400)};
+addEventListener('message',e=>{if(e.data&&e.data.__stageReady){stageWin=e.source;push()}});
+
+/* ---------- вигляд для сцени ---------- */
+function view(){
+ const ua=C.ua[G.ua.i]||{text:'—',error:null,fix:''};const uv=Object.values(G.ua.votes);
+ const pc=C.pointless[G.pl.ci]||{cat:'—',dur:100};
+ const lc=C.liar[G.liar.i]||{player:0,text:'—'};const lv=Object.values(G.liar.votes);
+ return{bga:G.bga??.55,layout:C.layout||DEF_LAYOUT,showSlots:!!G.showSlots,title:C.title,episode:C.episode,theme:C.theme,secretRule:C.secretRule,scene:G.scene,players:G.players,showSecret:G.showSecret,ruleShown:G.ruleShown,
+  hot:G.scene==='ua'&&!G.ua.revealed?G.ua.buzz:G.scene==='liar'&&!G.liar.revealed?G.liar.buzz:null,
+  cl:clCalc(),
+  ua:{n:G.ua.i+1,total:C.ua.length,text:ua.text,error:ua.error,fix:ua.fix,revealed:G.ua.revealed,buzz:G.ua.buzz,vy:uv.filter(v=>v===1).length,vn:uv.filter(v=>v===2).length},
+  pl:{cat:pc.cat,dur:pc.dur,phase:G.pl.phase,endAt:G.pl.endAt,total:Object.keys(G.pl.raw).length,cols:G.pl.cols,top:G.pl.phase==='top'?groups().slice(0,10).map(x=>({k:x.label,p:pct(x.n)})):[]},
+  liar:{n:G.liar.i+1,total:C.liar.length,player:lc.player,reader:lc.player>=0&&G.players[lc.player]?G.players[lc.player].name:(C.guest||'Гість'),text:lc.text,revealed:G.liar.revealed,buzz:G.liar.buzz,lied:G.liar.lied,vy:lv.filter(v=>v===1).length,vn:lv.filter(v=>v===2).length},
+  chatTop:Object.entries(G.chat).map(([u,p])=>({u,p})).sort((a,b)=>b.p-a.p).slice(0,10)};
+}
+function clCalc(){const L=C.closest||[];const q=L[G.cl.i]||{q:'—',answer:0};const a=+q.answer;
+ const vals=Object.entries(G.cl.raw);const med=median(vals.map(x=>x[1]));
+ const guesses=G.cl.guesses.map(g=>String(g).trim()===''?null:parseNum(g));const dist=guesses.map(g=>g==null?null:Math.abs(g-a));
+ const ds=dist.filter(d=>d!=null);const best=ds.length?Math.min(...ds):null;const pts=dist.map(d=>d!=null&&d===best?(d===0?3:2):0);
+ const top=vals.map(([u,v])=>({u,v,d:Math.abs(v-a)})).sort((x,y)=>x.d-y.d).slice(0,3);
+ return{n:G.cl.i+1,total:L.length,q:q.q,unit:q.unit||'',answer:a,note:q.note||'',dur:q.dur||45,phase:G.cl.phase,endAt:G.cl.endAt,count:vals.length,revealed:G.cl.revealed,guesses,dist,pts,median:med,
+  chatWins:med!=null&&(best==null||Math.abs(med-a)<best),top}}
+let pushT=0;
+/* ---------- онлайн-кімната ---------- */
+let NET=store.get('evt-net');if(!NET||!NET.room)NET={room:rid(6),sk:rid(10),pk:[rid(6),rid(6),rid(6)],base:''};store.set('evt-net',NET);
+let T=topics(NET.room,NET.sk),seen=[0,0,0],net=null;
+const localBase=()=>location.href.split('#')[0];
+const pubBase=()=>{const b=(NET.base||'').trim();if(b)return b.split('#')[0];return /^https?:/.test(location.protocol)?localBase():''};
+const bq=HP.b?'&b='+encodeURIComponent(HP.b):'';
+const stageUrl=()=>(pubBase()||localBase())+'#stage&r='+NET.room+'&k='+NET.sk+bq;
+const playerUrl=i=>pubBase()?pubBase()+'#play&r='+NET.room+'&p='+i+'&k='+NET.pk[i]+bq:'';
+function onIn(t,m){const i=+m.p;if(!(i>=0&&i<3)||m.k!==NET.pk[i])return;seen[i]=Date.now();
+ if(m.type==='buzz'){if(G.scene==='ua'&&!G.ua.revealed&&G.ua.buzz==null){G.ua.buzz=i;push({type:'buzz',p:i})}
+  else if(G.scene==='liar'&&!G.liar.revealed&&G.liar.buzz==null&&(C.liar[G.liar.i]||{}).player!==i){G.liar.buzz=i;push({type:'buzz',p:i})}}
+ else if(m.type==='num'){if(G.scene==='cl'&&!G.cl.revealed){G.cl.guesses[i]=String(m.val).slice(0,24);push()}}
+ else if(m.type==='text'){if(G.scene==='pl'){G.pl.drafts=G.pl.drafts||['','',''];G.pl.drafts[i]=String(m.val).slice(0,60);push()}}
+ else if(m.type==='hello')renderNet()}
+function startNet(){net=netConnect([T.i],onIn,(s,on)=>{$('nst').className='st'+(on?'':' off');$('nst').innerHTML="Зв'язок: <b>"+esc(s)+'</b>';if(on)flushNet()})}
+function pview(){const r=G.scene==='cl'?clCalc():null;const lc=C.liar[G.liar.i]||{player:0};
+ const open=(G.scene==='ua'&&!G.ua.revealed&&G.ua.buzz==null)||(G.scene==='liar'&&!G.liar.revealed&&G.liar.buzz==null);
+ return{t:Date.now(),scene:G.scene,names:G.players.map(p=>p.name),scores:G.players.map(p=>p.score),
+  buzz:{open,who:G.scene==='ua'?G.ua.buzz:G.scene==='liar'?G.liar.buzz:null,reader:G.scene==='liar'?lc.player:-9},
+  cl:r?{n:r.n,q:r.q,unit:r.unit,revealed:r.revealed,answer:r.revealed?r.answer:null}:{n:0},
+  pl:{cat:(C.pointless[G.pl.ci]||{}).cat||'',open:G.pl.cols.map(c=>G.pl.phase!=='collect'&&G.pl.phase!=='top'&&(c||{}).s==null)},
+  liar:{n:G.liar.i,reader:lc.player,readerName:lc.player>=0&&G.players[lc.player]?G.players[lc.player].name:(C.guest||'Гість')}}}
+let netT=0,netPend=null;
+function flushNet(){clearTimeout(netT);netT=0;if(!net)return;const d=netPend||store.get('evt-live');if(d)net.pub(T.s,d,true);net.pub(T.p,pview(),true);netPend=null}
+function netPub(d){netPend=d;if(d.ev){flushNet();return}if(!netT)netT=setTimeout(flushNet,300)}
+function cp(btn,txt){const done=()=>{btn.textContent='Скопійовано';setTimeout(()=>btn.textContent='Копіювати',1500)};try{navigator.clipboard.writeText(txt).then(done,()=>{prompt0(txt)})}catch(e){prompt0(txt)}}
+function prompt0(txt){$('urlHint').textContent=txt}
+function renderNet(){const L=$('nlinks');if(!L)return;$('nroom').textContent=NET.room;if(document.activeElement!==$('nbase'))$('nbase').value=NET.base||'';
+ const row=(lab,url,dot)=>`<div class="row" style="flex-wrap:nowrap">${dot!=null?`<span title="${dot?'онлайн':'офлайн'}" style="flex:0 0 10px;height:10px;border-radius:50%;background:${dot?'#39ff8c':'#3a3f4b'}"></span>`:''}<span style="flex:1 1 auto;font-size:12px">${lab}</span>${url?`<button data-cp="${esc(url)}">Копіювати</button><a href="${esc(url)}" target="_blank" rel="noopener" style="color:#00f0ff;font-size:12px">відкрити</a>`:'<span class="hint">потрібна адреса сайту</span>'}</div>`;
+ L.innerHTML=row('Сцена для OBS (Browser Source)',stageUrl())+G.players.map((p,i)=>row('Пульт гравця: '+esc(p.name),playerUrl(i),Date.now()-seen[i]<20000)).join('')+
+  (pubBase()?'':'<p class="hint">Щоб друзі відкрили свої пульти, викладіть цей файл онлайн (GitHub Pages) і вставте адресу вище.</p>');
+ L.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>cp(b,b.dataset.cp))}
+$('nbase').onchange=e=>{NET.base=e.target.value.trim();store.set('evt-net',NET);renderNet()};
+$('nnew').onclick=()=>{NET={room:rid(6),sk:rid(10),pk:[rid(6),rid(6),rid(6)],base:NET.base};store.set('evt-net',NET);T=topics(NET.room,NET.sk);seen=[0,0,0];location.reload()};
+setInterval(renderNet,4000);
+let liveT=0;const bc=(()=>{try{return new BroadcastChannel('emshow')}catch(e){return null}})();
+function push(ev){save();if(ev)ev.at=Date.now();const v=view();prev.update(v,ev);liveT=Math.max(Date.now(),liveT+1);const d={__show:true,v,ev,t:liveT};
+ if(stageWin&&!stageWin.closed)try{stageWin.postMessage(d,'*')}catch(e){}if(bc)try{bc.postMessage(d)}catch(e){}store.set('evt-live',d);netPub(d);renderSide()}
+function pushSoon(){if(pushT)return;pushT=setTimeout(()=>{pushT=0;push()},250)}
+
+/* ---------- історія для «Скасувати» ---------- */
+const snap=()=>{G.hist.push(JSON.stringify({p:G.players,c:G.chat,ua:{...G.ua,votes:{}},liar:{...G.liar,votes:{}},cols:G.pl.cols}));if(G.hist.length>40)G.hist.shift()};
+$('undo').onclick=()=>{const h=G.hist.pop();if(!h)return;const s=JSON.parse(h);G.players=s.p;G.chat=s.c;Object.assign(G.ua,{...s.ua,votes:G.ua.votes});Object.assign(G.liar,{...s.liar,votes:G.liar.votes});G.pl.cols=s.cols;push()};
+const add=(i,n)=>{G.players[i].score+=n};
+
+/* ---------- гравці ---------- */
+function renderPlayers(){$('pl3').innerHTML=G.players.map((p,i)=>`<div class="p"><input value="${esc(p.name)}" data-pn="${i}" style="min-height:30px;padding:4px 6px;text-align:center"><b>${p.score}</b><i>таємні: ${p.secret}</i><div class="row" style="justify-content:center;margin-top:4px"><button data-sc="${i}" data-d="-1">−1</button><button data-sc="${i}" data-d="1">+1</button><button data-sec="${i}" class="au">+т</button></div></div>`).join('')}
+$('pl3').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;snap();if(b.dataset.sc)add(+b.dataset.sc,+b.dataset.d);if(b.dataset.sec)G.players[+b.dataset.sec].secret++;push()});
+$('pl3').addEventListener('change',e=>{const i=e.target.dataset.pn;if(i!=null){G.players[i].name=e.target.value.trim()||('Гравець '+(+i+1));push()}});
+$('showSec').onchange=e=>{G.showSecret=e.target.checked;push()};
+$('slots').onchange=e=>{G.showSlots=e.target.checked;push()};
+$('bga').oninput=e=>{G.bga=+e.target.value/100;$('bgaV').textContent=e.target.value+'%';push()};
+
+$('copyUrl').onclick=()=>{const u=stageUrl();$('urlHint').textContent=u;try{navigator.clipboard.writeText(u)}catch(e){}};
+
+/* ---------- вкладки ---------- */
+const TABS=[['title','Заставка'],['cl','Раунд 1'],['pl','Раунд 2'],['liar','Раунд 3'],['scores','Рахунок'],['final','Фінал'],['chat','Топ чату']];
+$('tabs').style.gridTemplateColumns='repeat(4,1fr)';
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){G.scene=b.dataset.s;push()}};
+
+function renderSide(){
+ const act=document.activeElement,typing=act&&/^(INPUT|SELECT)$/.test(act.tagName)&&act.type!=='checkbox';
+ if(!(typing&&$('pl3').contains(act)))renderPlayers();$('showSec').checked=G.showSecret;$('slots').checked=!!G.showSlots;const bv=Math.round((G.bga??.55)*100);if($('epNow'))$('epNow').textContent=(C.episode||'')+' · '+(C.theme||'');if(document.activeElement!==$('bga')){$('bga').value=bv;$('bgaV').textContent=bv+'%'}
+ $('tabs').innerHTML=TABS.map(([k,l])=>`<button data-s="${k}" class="${G.scene===k?'on':''}">${l}</button>`).join('');
+ const P=$('panel');const nm=i=>esc(G.players[i].name);
+ if(typing&&P.contains(act)){const j=$('json');if(document.activeElement!==j)j.value=JSON.stringify(C,null,1);return}
+ if(G.scene==='cl'){
+  const r=clCalc();
+  P.innerHTML=`<div class="box"><b>Раунд 1 · Ближче за всіх · питання ${r.n}/${r.total} · <kbd>←</kbd><kbd>→</kbd> гортати · <kbd>Enter</kbd> відповідь</b>
+   <div class="card">${esc(r.q)}<small>Відповідь: <b style="color:var(--gold)">${fmt(r.answer)} ${esc(r.unit)}</b>${r.note?' · '+esc(r.note):''}</small></div>
+   <div class="row"><button class="go" id="clStart" ${r.phase==='collect'?'disabled':''}>${r.phase==='collect'?'Іде збір…':'Збір чату ('+r.dur+' с)'}</button><button id="clStop" ${r.phase==='collect'?'':'disabled'}>Стоп</button></div>
+   <div class="st">Чат: <b>${r.count}</b>${r.count?' · медіана '+fmt(r.median):''}</div>
+   ${[0,1,2].map(i=>`<div class="row"><span style="flex:0 0 90px;font-size:12px">${nm(i)}</span><input class="clg" data-i="${i}" placeholder="варіант гравця" value="${esc(G.cl.guesses[i])}" inputmode="decimal">${r.revealed?`<span class="hint" style="flex:0 0 auto">±${fmt(r.dist[i])}${r.pts[i]?' <b class=ok>+'+r.pts[i]+'</b>':''}</span>`:''}</div>`).join('')}
+   <div class="row"><button class="au" id="clRev">${r.revealed?'Сховати відповідь':'Відкрити відповідь'}</button><button id="clPrev">← Назад</button><button id="clNext">Далі →</button></div>
+   <p class="hint">Найближчий гравець отримує +2, точне влучання +3. Бали нараховуються автоматично при першому відкритті. Найточніші глядачі отримують +1 у топ чату.</p></div>`;
+  $('clStart').onclick=clStart;$('clStop').onclick=clStop;$('clRev').onclick=clReveal;$('clPrev').onclick=()=>clGo(-1);$('clNext').onclick=()=>clGo(1);
+  P.querySelectorAll('.clg').forEach(inp=>{inp.oninput=()=>{G.cl.guesses[+inp.dataset.i]=inp.value;save()};inp.onkeydown=e=>{if(e.key==='Enter'){inp.blur();clReveal()}}});
+ }else if(G.scene==='ua'){
+  const c=C.ua[G.ua.i]||{};const uv=Object.values(G.ua.votes);
+  P.innerHTML=`<div class="box"><b>Раунд 1 · картка ${G.ua.i+1}/${C.ua.length} · <kbd>←</kbd><kbd>→</kbd> гортати · <kbd>Enter</kbd> показати відповідь</b>
+   <div class="card">${hl(c.text||'',c.error)}<small>${c.error?'Помилка: <b>'+esc(c.error)+'</b> → '+esc(c.fix):'<b style="color:var(--gold)">ПАСТКА: помилки нема.</b> Хто натисне кнопку, отримує −1. '+esc(c.fix)}</small></div>
+   <div class="st">Натиснув кнопку: <b>${G.ua.buzz==null?'ніхто':nm(G.ua.buzz)}</b> · чат: ${uv.length} ${pluralV(uv.length)}</div>
+   <div class="row"><button class="go" id="uaOk" ${G.ua.buzz==null?'disabled':''}>Правильно (+1)</button><button id="uaPed" ${G.ua.buzz==null?'disabled':''}>Педантичний бонус (+1)</button></div>
+   <div class="row"><button class="bad" id="uaNo" ${G.ua.buzz==null?'disabled':''}>Неправильно (0)</button><button class="bad" id="uaTrap" ${G.ua.buzz==null||c.error?'disabled':''}>Пастка (−1)</button><button id="uaClr">Скинути кнопку</button></div>
+   <div class="row"><button class="au" id="uaRev">${G.ua.revealed?'Сховати відповідь':'Показати відповідь'}</button><button id="uaPrev">← Назад</button><button id="uaNext">Далі →</button></div>
+   <p class="hint">Після «Показати відповідь» глядачі, які вгадали, чи є помилка, автоматично отримують +1 у топ чату.</p></div>`;
+  $('uaOk').onclick=()=>{snap();add(G.ua.buzz,1);push()};$('uaPed').onclick=()=>{snap();add(G.ua.buzz,1);push()};
+  $('uaNo').onclick=()=>{G.ua.buzz=null;push()};$('uaTrap').onclick=()=>{snap();add(G.ua.buzz,-1);G.ua.buzz=null;push()};$('uaClr').onclick=()=>{G.ua.buzz=null;push()};
+  $('uaRev').onclick=uaReveal;$('uaPrev').onclick=()=>uaGo(-1);$('uaNext').onclick=()=>uaGo(1);
+ }else if(G.scene==='pl'){
+  const pc=C.pointless[G.pl.ci]||{};const g=groups();const tot=Object.keys(G.pl.raw).length;
+  P.innerHTML=`<div class="box"><b>Раунд 2 · Pointless із чатом</b>
+   <select id="plCat">${C.pointless.map((x,i)=>`<option value="${i}" ${i===G.pl.ci?'selected':''}>${esc(x.cat)}</option>`).join('')}</select>
+   <div class="row"><button class="go" id="plStart">${G.pl.phase==='collect'?'Іде збір…':'Старт збору ('+(pc.dur||100)+' с)'}</button><button id="plStop" ${G.pl.phase==='collect'?'':'disabled'}>Стоп</button></div>
+   <div class="st">Відповіли: <b>${tot}</b>${pc.valid&&pc.valid.length?' · правильних відповідей у списку: '+pc.valid.length:' · список правильних не задано, вирішує ведучий'}</div>
+   <div class="list" id="plList">${g.map(x=>`<label class="it"><input type="checkbox" value="${esc(x.k)}"><span>${esc(x.label)}${x.valid?' <span class="ok">✓</span>':''}</span><small>${x.n}</small><b>${pct(x.n)}</b></label>`).join('')||'<p class="hint" style="padding:8px">Тут з’являться відповіді чату.</p>'}</div>
+   <div class="row"><button id="plMerge">Об'єднати позначені</button><button id="plAuto">Злити опечатки</button></div></div>
+   <div class="box"><b>Відповіді гравців</b>${[0,1,2].map(i=>{const c=G.pl.cols[i]||{};return `<div class="row"><span style="flex:0 0 90px;font-size:13px">${nm(i)}</span><input id="plA${i}" placeholder="відповідь" value="${esc(c.a||(G.pl.drafts||[])[i]||'')}"><button class="go" data-chk="${i}">✓</button><button class="bad" data-wr="${i}" title="неправильна = 100">✗</button></div><div class="hint" id="plH${i}">${c.s!=null?'Ціна: <b>'+c.s+'</b>'+(c.w?' (неправильна)':''):''}</div>`}).join('')}
+   <div class="row"><button class="au" id="plPts">Нарахувати бали (+3/+2/+1, за 0 ще +2)</button></div>
+   <div class="row"><button id="plCols">Показати колони</button><button id="plTop">Показати топ чату</button></div></div>`;
+  $('plCat').onchange=e=>{G.pl.ci=+e.target.value;plReset();push()};
+  $('plStart').onclick=plStart;$('plStop').onclick=plStop;
+  $('plMerge').onclick=()=>{const s=[...$('plList').querySelectorAll('input:checked')].map(i=>i.value);if(s.length<2)return;for(const k of s.slice(1))G.pl.alias[k]=s[0];push()};
+  $('plAuto').onclick=()=>{const gg=groups().filter(x=>!x.valid);const keep=[];for(const x of gg){const t=keep.find(y=>close(y,x.k));if(t)G.pl.alias[x.k]=t;else keep.push(x.k)}push()};
+  P.querySelectorAll('[data-chk]').forEach(b=>b.onclick=()=>plCheck(+b.dataset.chk,false));
+  P.querySelectorAll('[data-wr]').forEach(b=>b.onclick=()=>plCheck(+b.dataset.wr,true));
+  [0,1,2].forEach(i=>{const inp=$('plA'+i);inp.oninput=()=>plHint(i);inp.onkeydown=e=>{if(e.key==='Enter')plCheck(i,false)}});
+  $('plPts').onclick=plPoints;$('plCols').onclick=()=>{G.pl.phase='board';push()};$('plTop').onclick=()=>{G.pl.phase='top';push()};
+ }else if(G.scene==='liar'){
+  const c=C.liar[G.liar.i]||{player:0,text:''};const lv=Object.values(G.liar.votes);
+  P.innerHTML=`<div class="box"><b>Раунд 3 · картка ${G.liar.i+1}/${C.liar.length} · <kbd>←</kbd><kbd>→</kbd> гортати</b>
+   <div class="card">Читає <b>${c.player>=0?nm(c.player):esc(C.guest||'Гість')}</b>. Правдива версія:<br>${esc(c.text)}<small>Роздрукуйте картку й дайте гравцю. Він може змінити одну деталь або прочитати як є.</small></div>
+   <div class="st">Звинуватив (натиснув кнопку): <b>${G.liar.buzz==null?'ніхто':nm(G.liar.buzz)}</b> · чат: ${lv.length} ${pluralV(lv.length)}</div>
+   <div class="row"><button id="lrClr">Скинути кнопку</button></div>
+   <div class="row"><button class="bad" id="lrLie" ${G.liar.revealed?'disabled':''}>Він збрехав</button><button class="go" id="lrTrue" ${G.liar.revealed?'disabled':''}>Сказав правду</button></div>
+   <p class="hint">Бали рахуються автоматично: спіймав брехню +2 тому, хто спіймав · брехню не помітили +2 читцю · хибне звинувачення −1 тому, хто звинуватив, і +1 читцю. Якщо читає гість (player: -1), бали читцю не нараховуються. Глядачі, які вгадали, отримують +1.</p>
+   <div class="row"><button id="lrPrev">← Назад</button><button id="lrNext">Далі →</button></div></div>`;
+  $('lrClr').onclick=()=>{G.liar.buzz=null;push()};$('lrLie').onclick=()=>liarResolve(true);$('lrTrue').onclick=()=>liarResolve(false);
+  $('lrPrev').onclick=()=>liarGo(-1);$('lrNext').onclick=()=>liarGo(1);
+ }else if(G.scene==='final'){
+  P.innerHTML=`<div class="box"><b>Фінал</b><div class="card">${esc(C.secretRule)}</div>
+   <p class="hint">Спитайте кожного гравця, яким, на його думку, було таємне правило. Хто вгадав, отримує +5.</p>
+   <div class="row">${[0,1,2].map(i=>`<button class="au" data-g5="${i}">${nm(i)} вгадав +5</button>`).join('')}</div>
+   <div class="row"><button class="go" id="fnRule">${G.ruleShown?'Сховати правило':'Розкрити правило'}</button><button class="au" id="fnAdd">Додати таємні бали до рахунку</button></div></div>`;
+  P.querySelectorAll('[data-g5]').forEach(b=>b.onclick=()=>{snap();add(+b.dataset.g5,5);push()});
+  $('fnRule').onclick=()=>{G.ruleShown=!G.ruleShown;push()};
+  $('fnAdd').onclick=()=>{snap();G.players.forEach(p=>{p.score+=p.secret;p.secret=0});push()};
+ }else if(G.scene==='chat'){
+  const n=Object.keys(G.chat).length;P.innerHTML=`<div class="box"><b>Топ чату</b><p class="hint">Глядачів із балами: ${n}. Бали дають за правильні голоси в раундах 1 і 3.</p></div>`;
+ }else{P.innerHTML=`<div class="box"><b>${G.scene==='title'?'Заставка':'Рахунок'}</b><p class="hint">Клавіші: <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> натиснута кнопка гравця, <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> таємний бал, <kbd>←</kbd><kbd>→</kbd> картки, <kbd>Enter</kbd> показати відповідь у раунді 1.</p></div>`}
+ const j=$('json');if(document.activeElement!==j)j.value=JSON.stringify(C,null,1);
+}
+
+/* ---------- раунд 1 ---------- */
+let clTick=null;
+function clStart(){const q=(C.closest||[])[G.cl.i];if(!q)return;G.cl.raw={};G.cl.phase='collect';G.cl.endAt=Date.now()+(q.dur||45)*1000;clearInterval(clTick);clTick=setInterval(()=>{if(Date.now()>=G.cl.endAt)clStop()},250);if($('demo').checked)demoCl();push()}
+function clStop(){if(G.cl.phase!=='collect')return;clearInterval(clTick);G.cl.phase='ask';push()}
+function clReveal(){if(!(C.closest||[]).length)return;if(G.cl.phase==='collect')clStop();
+ if(!G.cl.revealed){const r=clCalc();if(!G.cl.awarded){snap();r.pts.forEach((v,i)=>{if(v)add(i,v)});if(r.top.length){const bd=r.top[0].d;for(const[u,v]of Object.entries(G.cl.raw))if(Math.abs(v-r.answer)===bd)G.chat[u]=(G.chat[u]||0)+1}G.cl.awarded=true}G.cl.revealed=true}
+ else G.cl.revealed=false;push()}
+function clGo(d){const L=C.closest||[];G.cl.i=Math.max(0,Math.min(L.length-1,G.cl.i+d));clearInterval(clTick);Object.assign(G.cl,{phase:'ask',raw:{},guesses:['','',''],revealed:false,awarded:false});push()}
+function uaReveal(){
+ if(!G.ua.revealed){if(!G.ua.awarded){const c=C.ua[G.ua.i];const right=c&&c.error?1:2;snap();for(const[u,v]of Object.entries(G.ua.votes))if(v===right)G.chat[u]=(G.chat[u]||0)+1;G.ua.awarded=true}G.ua.revealed=true}
+ else G.ua.revealed=false;push()}
+function uaGo(d){G.ua.i=Math.max(0,Math.min(C.ua.length-1,G.ua.i+d));G.ua.revealed=false;G.ua.buzz=null;G.ua.votes={};G.ua.awarded=false;push()}
+
+/* ---------- раунд 2 ---------- */
+let plTick=null;
+function plReset(){G.pl.drafts=['','',''];G.pl.phase='idle';G.pl.raw={};G.pl.alias={};G.pl.cols=[{},{},{}];clearInterval(plTick)}
+function plStart(){plReset();const pc=C.pointless[G.pl.ci];G.pl.phase='collect';G.pl.endAt=Date.now()+(pc.dur||100)*1000;
+ plTick=setInterval(()=>{if(Date.now()>=G.pl.endAt)plStop()},250);if($('demo').checked)demoPl();push()}
+function plStop(){if(G.pl.phase!=='collect')return;clearInterval(plTick);G.pl.phase='board';push()}
+const validList=()=>(C.pointless[G.pl.ci]||{}).valid||[];
+function matchValid(t){const V=validList();const tests=[(a)=>a===t,(a)=>close(a,t),(a)=>t.length>=5&&a.length>=5&&digs(a)===digs(t)&&(a.startsWith(t)||t.startsWith(a))];for(const f of tests)for(let i=0;i<V.length;i++)for(const al of V[i])if(f(norm(al)))return '#'+i;return null}
+const resolveA=t=>{let k=t,g=0;while(G.pl.alias[k]&&g++<50)k=G.pl.alias[k];return k};
+function groups(){const m=new Map();for(const t of Object.values(G.pl.raw)){const v=matchValid(t);const c=v||resolveA(t);if(!m.has(c))m.set(c,0);m.set(c,m.get(c)+1)}
+ const V=validList();return[...m].map(([k,n])=>({k,n,valid:k[0]==='#',label:k[0]==='#'?V[+k.slice(1)][0]:k})).sort((a,b)=>b.n-a.n||a.label.localeCompare(b.label))}
+const pct=n=>{const t=Object.keys(G.pl.raw).length;return t?Math.round(n/t*100):0};
+function plHint(i){const t=norm($('plA'+i).value);const h=$('plH'+i);if(!t){h.textContent='';return}
+ const v=matchValid(t);const V=validList();
+ if(v){const g=groups().find(x=>x.k===v);h.innerHTML='<span class="ok">✓ Є в списку правильних: '+esc(V[+v.slice(1)][0])+'</span> · ціна '+(g?pct(g.n):0)}
+ else if(V.length)h.innerHTML='<span class="no">✗ Немає в списку правильних.</span> Якщо відповідь усе ж правильна, тисніть ✓, якщо ні — ✗';
+ else{const g=groups().find(x=>x.k===resolveA(t));h.innerHTML='Ціна: '+(g?pct(g.n):0)}}
+function plCheck(i,wrong){const raw=$('plA'+i).value.trim();if(!raw&&!wrong)return;snap();
+ let s=100;if(!wrong){const t=norm(raw);const k=matchValid(t)||resolveA(t);const g=groups().find(x=>x.k===k);s=g?pct(g.n):0}
+ G.pl.cols[i]={a:raw||'неправильно',s,w:!!wrong};G.pl.phase='board';push({type:'reveal',i,score:s,w:!!wrong})}
+function plPoints(){const done=G.pl.cols.map((c,i)=>({i,...c})).filter(c=>c.s!=null);if(!done.length||done.some(c=>c.pts))return;snap();
+ const ok=done.filter(c=>!c.w).sort((a,b)=>a.s-b.s);const aw=[3,2,1];
+ for(const c of done){let v=0;if(!c.w){const r=ok.findIndex(y=>y.s===c.s);v=aw[r]||0;if(c.s===0)v+=2}G.pl.cols[c.i].pts='+'+v;add(c.i,v)}push()}
+
+/* ---------- раунд 3 ---------- */
+function liarResolve(lied){const c=C.liar[G.liar.i];const r=c.player,b=G.liar.buzz;snap();
+ const ok=i=>i!=null&&i>=0&&G.players[i];
+ if(lied){if(b!=null&&b!==r)add(b,2);else if(ok(r))add(r,2)}else{if(b!=null&&b!==r){add(b,-1);if(ok(r))add(r,1)}}
+ const right=lied?1:2;for(const[u,v]of Object.entries(G.liar.votes))if(v===right)G.chat[u]=(G.chat[u]||0)+1;
+ G.liar.lied=lied;G.liar.revealed=true;push()}
+function liarGo(d){G.liar.i=Math.max(0,Math.min(C.liar.length-1,G.liar.i+d));Object.assign(G.liar,{revealed:false,buzz:null,votes:{},lied:null});push()}
+
+/* ---------- клавіатура ---------- */
+addEventListener('keydown',e=>{const tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;if(tg==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;
+ const k=e.key.toLowerCase();const pi={'1':0,'2':1,'3':2}[k];const si={'q':0,'w':1,'e':2,'й':0,'ц':1,'у':2}[k];
+ if(pi!=null){if(G.scene==='ua'&&G.ua.buzz==null&&!G.ua.revealed){G.ua.buzz=pi;push()}else if(G.scene==='liar'&&G.liar.buzz==null&&!G.liar.revealed&&C.liar[G.liar.i].player!==pi){G.liar.buzz=pi;push()}}
+ else if(si!=null){snap();G.players[si].secret++;push()}
+ else if(e.key==='ArrowRight'){if(G.scene==='cl')clGo(1);else if(G.scene==='ua')uaGo(1);else if(G.scene==='liar')liarGo(1)}
+ else if(e.key==='ArrowLeft'){if(G.scene==='cl')clGo(-1);else if(G.scene==='ua')uaGo(-1);else if(G.scene==='liar')liarGo(-1)}
+ else if(e.key==='Enter'&&G.scene==='ua')uaReveal();else if(e.key==='Enter'&&G.scene==='cl')clReveal();});
+
+/* ---------- чат ---------- */
+let ws=null,want=false,demoT=null;
+function cst(t,on){$('cst').className='st'+(on?'':' off');$('cst').innerHTML='Чат: <b>'+esc(t)+'</b>'}
+function onChat(user,text){
+ const s=text.trim();
+ if(G.scene==='cl'&&G.cl.phase==='collect'){if(user in G.cl.raw)return;const v=parseNum(s);if(v!=null){G.cl.raw[user]=v;pushSoon()}return}
+ if(G.scene==='ua'&&!G.ua.revealed){const m=s.match(/^!?\s*([12])(\s|$)/);if(m&&!(user in G.ua.votes)){G.ua.votes[user]=+m[1];pushSoon()}return}
+ if(G.scene==='liar'&&!G.liar.revealed){const m=s.match(/^!?\s*([12])(\s|$)/);if(m&&!(user in G.liar.votes)){G.liar.votes[user]=+m[1];pushSoon()}return}
+ if(G.scene==='pl'&&G.pl.phase==='collect'){if(s.startsWith('!')||user in G.pl.raw)return;const t=norm(s);if(t.length<2)return;G.pl.raw[user]=t;pushSoon()}
+}
+function connect(){
+ const ch=$('chan').value.trim().toLowerCase().replace(/^#/,'');store.set('evt-chan',ch);
+ if($('demo').checked){want=true;cst('демо-чат',true);$('conn').textContent='Відключити';demoRun();return}
+ if(!ch){cst('вкажіть канал',false);return}
+ want=true;cst('підключення…',false);$('conn').textContent='Відключити';
+ ws=new WebSocket('wss://irc-ws.chat.twitch.tv:443');
+ ws.onopen=()=>{ws.send('CAP REQ :twitch.tv/tags');ws.send('PASS SCHMOOPIIE');ws.send('NICK justinfan'+Math.floor(1e4+Math.random()*8e4));ws.send('JOIN #'+ch)};
+ ws.onmessage=e=>{for(const line of e.data.split('\r\n')){if(!line)continue;if(line.startsWith('PING')){ws.send('PONG :tmi.twitch.tv');continue}
+  if(/ 366 /.test(line))cst('підключено до #'+ch,true);
+  const m=line.match(/^(?:@(\S+) )?:(\w+)!\S+ PRIVMSG #\S+ :(.*)$/);if(m){const dn=(m[1]||'').match(/display-name=([^;]*)/);onChat(dn&&dn[1]?dn[1]:m[2],m[3])}}};
+ ws.onclose=()=>{ws=null;if(want){cst('перепідключення…',false);setTimeout(()=>want&&connect(),2000)}else cst('не підключено',false)};
+ ws.onerror=()=>cst("помилка з'єднання",false);
+}
+function disconnect(){want=false;clearInterval(demoT);if(ws)ws.close();cst('не підключено',false);$('conn').textContent='Підключити'}
+$('conn').onclick=()=>want?disconnect():connect();
+$('chan').value=store.get('evt-chan')||'';
+
+/* демо-глядачі */
+const NICKS=['kozak_gg','lviv_gamer','nerf_this','pixel_baba','dnipro_loot','sashko228','zelda_fan','respawn_ua','katka_toni','imba_marko','soulslike_oksana','noob_master'];
+function demoRun(){clearInterval(demoT);let n=0;demoT=setInterval(()=>{if(!want||!$('demo').checked)return;
+ const u=NICKS[n%NICKS.length]+(n>=NICKS.length?Math.floor(n/NICKS.length):'');n++;
+ if(G.scene==='ua'||G.scene==='liar')onChat(u,Math.random()<.6?'1':'2');},400)}
+function demoCl(){const q=(C.closest||[])[G.cl.i];if(!q)return;let i=0;const a=+q.answer||1;const t=setInterval(()=>{if(G.cl.phase!=='collect'){clearInterval(t);return}const f=Math.exp((Math.random()-.5)*2.2);let v=a*f;v=Math.abs(a)>=100?Math.round(v):Math.round(v*10)/10;onChat('viewer'+(i++),Math.random()<.1?'хз '+v+'?':String(v))},150)}
+function demoPl(){const V=validList();let i=0;const words=V.length?V.flatMap(x=>[x[0],x[0],x[1]||x[0]]):['Elden Ring','Baldurs Gate 3','Hades','Balatro','Among Us','Valheim','Palworld'];
+ const t=setInterval(()=>{if(G.pl.phase!=='collect'){clearInterval(t);return}const w=words[Math.floor(Math.pow(Math.random(),1.8)*words.length)];
+  onChat('viewer'+(i++),Math.random()<.12?w.slice(0,-1):Math.random()<.06?'lol':w)},60)}
+
+/* ---------- контент ---------- */
+$('applyJson').onclick=()=>{try{const x=JSON.parse($('json').value);if(!Array.isArray(x.pointless)||!Array.isArray(x.liar))throw new Error('потрібні масиви closest, pointless, liar');x.closest=x.closest||[];x.ua=x.ua||[];
+ for(const c of x.ua)if(c.error&&!c.text.includes(c.error))throw new Error('error не знайдено в тексті: «'+c.error+'»');
+ C=x;store.set('evt-content-v4',C);G.ua.i=Math.min(G.ua.i,C.ua.length-1);G.liar.i=Math.min(G.liar.i,C.liar.length-1);G.pl.ci=Math.min(G.pl.ci,C.pointless.length-1);$('jsonMsg').textContent='Застосовано.';push()}catch(err){$('jsonMsg').textContent='Помилка: '+err.message}};
+function loadEpisode(x,label){if(!x||!Array.isArray(x.pointless)||!Array.isArray(x.liar))throw new Error('це не файл випуску');x.closest=x.closest||[];x.ua=x.ua||[];
+ for(const c of x.ua)if(c.error&&!c.text.includes(c.error))throw new Error('error не знайдено в тексті: «'+c.error+'»');
+ C=structuredClone(x);store.set('evt-content-v4',C);G=freshGame();$('epMsg').innerHTML='Відкрито: <b>'+esc(label||C.episode)+'</b>. Рахунок обнулено.';$('json').blur();push()}
+$('epLoad').onclick=()=>{const k=$('epSel').value;loadEpisode(EPISODES[k],EP_NAMES[k])};
+$('epFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{loadEpisode(JSON.parse(t),f.name)}catch(err){$('epMsg').textContent='Помилка: '+err.message}});e.target.value=''};
+$('epSave').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(C,null,1)],{type:'application/json'}));a.download=((C.episode||'vypusk')+' '+(C.theme||'')).trim().replace(/[^\p{L}\p{N}]+/gu,'-')+'.json';document.body.appendChild(a);a.click();a.remove()};
+$('resetJson').onclick=()=>{C=structuredClone(DEFAULT);store.set('evt-content-v4',C);$('jsonMsg').textContent='Повернуто стандартний контент.';$('json').blur();push()};
+$('newGame').onclick=()=>{G=freshGame();push()};
+
+if(G.pl.phase==='collect'){if(Date.now()<G.pl.endAt)plTick=setInterval(()=>{if(Date.now()>=G.pl.endAt)plStop()},250);else G.pl.phase='board'}
+renderNet();startNet();push();
+}
+}
+</script>
+</body>
+</html>
